@@ -1,0 +1,57 @@
+﻿group,model,value,trials,requirements_passed,requirements_total,requirement_errors,requirement_percent,change_passed,change_errors,change_percent,full_success,full_percent
+model,Human developer,Human developer,9,36,36,0,100.0,9,0,100.0,9,100.0
+model,gemini-3.5-flash-lite,gemini-3.5-flash-lite,45,165,180,0,91.6667,29,0,64.4444,29,64.4444
+model,gpt-6.1-terra,gpt-6.1-terra,45,180,180,0,100.0,44,0,97.7778,44,97.7778
+model,qwen2.5-coder:7b,qwen2.5-coder:7b,45,160,180,0,88.8889,15,0,33.3333,15,33.3333
+documentation_source,Human developer,not applicable,9,36,36,0,100.0,9,0,100.0,9,100.0
+documentation_source,gemini-3.5-flash-lite,ChatGPT,9,33,36,0,91.6667,6,0,66.6667,6,66.6667
+documentation_source,gemini-3.5-flash-lite,Human,9,33,36,0,91.6667,5,0,55.5556,5,55.5556
+documentation_source,gemini-3.5-flash-lite,N/A,9,33,36,0,91.6667,7,0,77.7778,7,77.7778
+documentation_source,gemini-3.5-flash-lite,Qwen,9,33,36,0,91.6667,5,0,55.5556,5,55.5556
+documentation_source,gemini-3.5-flash-lite,Gemini,9,33,36,0,91.6667,6,0,66.6667,6,66.6667
+documentation_source,gpt-6.1-terra,ChatGPT,9,36,36,0,100.0,9,0,100.0,9,100.0
+documentation_source,gpt-6.1-terra,Human,9,36,36,0,100.0,9,0,100.0,9,100.0
+documentation_source,gpt-6.1-terra,N/A,9,36,36,0,100.0,8,0,88.8889,8,88.8889
+documentation_source,gpt-6.1-terra,Qwen,9,36,36,0,100.0,9,0,100.0,9,100.0
+documentation_source,gpt-6.1-terra,Gemini,9,36,36,0,100.0,9,0,100.0,9,100.0
+documentation_source,qwen2.5-coder:7b,ChatGPT,9,29,36,0,80.5556,3,0,33.3333,3,33.3333
+documentation_source,qwen2.5-coder:7b,Human,9,29,36,0,80.5556,3,0,33.3333,3,33.3333
+documentation_source,qwen2.5-coder:7b,N/A,9,36,36,0,100.0,4,0,44.4444,4,44.4444
+documentation_source,qwen2.5-coder:7b,Qwen,9,34,36,0,94.4444,3,0,33.3333,3,33.3333
+documentation_source,qwen2.5-coder:7b,Gemini,9,32,36,0,88.8889,2,0,22.2222,2,22.2222
+function,Human developer,patch_vary_headers,1,4,4,0,100.0,1,0,100.0,1,100.0
+function,Human developer,count_frames,1,4,4,0,100.0,1,0,100.0,1,100.0
+function,Human developer,iri_to_uri,1,4,4,0,100.0,1,0,100.0,1,100.0
+function,Human developer,urlencode,1,4,4,0,100.0,1,0,100.0,1,100.0
+function,Human developer,lab2xyz,1,4,4,0,100.0,1,0,100.0,1,100.0
+function,Human developer,info,1,4,4,0,100.0,1,0,100.0,1,100.0
+function,Human developer,rotate,1,4,4,0,100.0,1,0,100.0,1,100.0
+function,Human developer,move,1,4,4,0,100.0,1,0,100.0,1,100.0
+function,Human developer,run,1,4,4,0,100.0,1,0,100.0,1,100.0
+function,gemini-3.5-flash-lite,count_frames,5,20,20,0,100.0,3,0,60.0,3,60.0
+function,gemini-3.5-flash-lite,info,5,20,20,0,100.0,5,0,100.0,5,100.0
+function,gemini-3.5-flash-lite,iri_to_uri,5,20,20,0,100.0,5,0,100.0,5,100.0
+function,gemini-3.5-flash-lite,lab2xyz,5,5,20,0,25.0,0,0,0.0,0,0.0
+function,gemini-3.5-flash-lite,move,5,20,20,0,100.0,5,0,100.0,5,100.0
+function,gemini-3.5-flash-lite,patch_vary_headers,5,20,20,0,100.0,0,0,0.0,0,0.0
+function,gemini-3.5-flash-lite,rotate,5,20,20,0,100.0,1,0,20.0,1,20.0
+function,gemini-3.5-flash-lite,run,5,20,20,0,100.0,5,0,100.0,5,100.0
+function,gemini-3.5-flash-lite,urlencode,5,20,20,0,100.0,5,0,100.0,5,100.0
+function,gpt-6.1-terra,count_frames,5,20,20,0,100.0,5,0,100.0,5,100.0
+function,gpt-6.1-terra,info,5,20,20,0,100.0,5,0,100.0,5,100.0
+function,gpt-6.1-terra,iri_to_uri,5,20,20,0,100.0,4,0,80.0,4,80.0
+function,gpt-6.1-terra,lab2xyz,5,20,20,0,100.0,5,0,100.0,5,100.0
+function,gpt-6.1-terra,move,5,20,20,0,100.0,5,0,100.0,5,100.0
+function,gpt-6.1-terra,patch_vary_headers,5,20,20,0,100.0,5,0,100.0,5,100.0
+function,gpt-6.1-terra,rotate,5,20,20,0,100.0,5,0,100.0,5,100.0
+function,gpt-6.1-terra,run,5,20,20,0,100.0,5,0,100.0,5,100.0
+function,gpt-6.1-terra,urlencode,5,20,20,0,100.0,5,0,100.0,5,100.0
+function,qwen2.5-coder:7b,count_frames,5,20,20,0,100.0,0,0,0.0,0,0.0
+function,qwen2.5-coder:7b,info,5,20,20,0,100.0,3,0,60.0,3,60.0
+function,qwen2.5-coder:7b,iri_to_uri,5,14,20,0,70.0,1,0,20.0,1,20.0
+function,qwen2.5-coder:7b,lab2xyz,5,16,20,0,80.0,0,0,0.0,0,0.0
+function,qwen2.5-coder:7b,move,5,20,20,0,100.0,0,0,0.0,0,0.0
+function,qwen2.5-coder:7b,patch_vary_headers,5,20,20,0,100.0,0,0,0.0,0,0.0
+function,qwen2.5-coder:7b,rotate,5,10,20,0,50.0,1,0,20.0,1,20.0
+function,qwen2.5-coder:7b,run,5,20,20,0,100.0,5,0,100.0,5,100.0
+function,qwen2.5-coder:7b,urlencode,5,20,20,0,100.0,5,0,100.0,5,100.0
