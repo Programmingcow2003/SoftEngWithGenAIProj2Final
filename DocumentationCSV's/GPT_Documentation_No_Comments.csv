@@ -1,0 +1,1381 @@
+﻿function,status,model,requirements,python_code,prompt,prompt_sha256,request_json,docstring,response_json,input_tokens,cached_input_tokens,output_tokens,reasoning_tokens,finish_reason,estimated_cost,error
+patch_vary_headers,completed,gpt-6.1-terra,"R1: Adds each requested new header name to the response Vary header.
+
+R2: Keeps existing Vary header entries rather than replacing them.
+
+R3: Avoids adding a duplicate when a header name already exists, ignoring case.
+
+R4: Keeps pre-existing header names in their original order.","def patch_vary_headers(response, newheaders):
+    
+    
+    
+    if response.has_header('Vary'):
+        vary_headers = cc_delim_re.split(response['Vary'])
+    else:
+        vary_headers = []
+    existing_headers = {header.lower() for header in vary_headers}
+    additional_headers = [newheader for newheader in newheaders
+                          if newheader.lower() not in existing_headers]
+    response['Vary'] = ', '.join(vary_headers + additional_headers)","You are a documentation generating model. Your job is to generate documentation
+
+Using the Python code and requirements given, write Python docstrings that accurately describe the functions behavior
+
+Include information that is necessary to preserve the requirements.
+
+Do not make any changes to the code and return only the generated docstring
+
+**Requirements**
+
+____________________
+
+R1: Adds each requested new header name to the response Vary header.
+
+R2: Keeps existing Vary header entries rather than replacing them.
+
+R3: Avoids adding a duplicate when a header name already exists, ignoring case.
+
+R4: Keeps pre-existing header names in their original order.
+
+**Python Functions**
+
+____________________
+
+```python
+def patch_vary_headers(response, newheaders):
+    
+    
+    
+    if response.has_header('Vary'):
+        vary_headers = cc_delim_re.split(response['Vary'])
+    else:
+        vary_headers = []
+    existing_headers = {header.lower() for header in vary_headers}
+    additional_headers = [newheader for newheader in newheaders
+                          if newheader.lower() not in existing_headers]
+    response['Vary'] = ', '.join(vary_headers + additional_headers)
+```",dae0871a7d81d6f650d2bad5cc920d4336fa197a3e986111b45e1dfe7f3fd5db,"{""model"": ""gpt-6.1-terra"", ""messages"": [{""role"": ""user"", ""content"": ""You are a documentation generating model. Your job is to generate documentation\n\nUsing the Python code and requirements given, write Python docstrings that accurately describe the functions behavior\n\nInclude information that is necessary to preserve the requirements.\n\nDo not make any changes to the code and return only the generated docstring\n\n**Requirements**\n\n____________________\n\nR1: Adds each requested new header name to the response Vary header.\n\nR2: Keeps existing Vary header entries rather than replacing them.\n\nR3: Avoids adding a duplicate when a header name already exists, ignoring case.\n\nR4: Keeps pre-existing header names in their original order.\n\n**Python Functions**\n\n____________________\n\n```python\ndef patch_vary_headers(response, newheaders):\n    \n    \n    \n    if response.has_header('Vary'):\n        vary_headers = cc_delim_re.split(response['Vary'])\n    else:\n        vary_headers = []\n    existing_headers = {header.lower() for header in vary_headers}\n    additional_headers = [newheader for newheader in newheaders\n                          if newheader.lower() not in existing_headers]\n    response['Vary'] = ', '.join(vary_headers + additional_headers)\n```""}], ""temperature"": 0.0, ""seed"": 5090, ""reasoning_effort"": ""none""}","""""""Add requested header names to the response's Vary header.
+
+Preserve existing entries in their original order. Append requested names
+that do not already exist in Vary, comparing names case-insensitively.
+Repeated names within newheaders are not deduplicated against one another.
+
+Args:
+    response: Response whose Vary header is updated in place.
+    newheaders: Iterable of header names to add.
+""""""","{
+  ""id"": ""chatcmpl-EqrCyI92tghnDIlxoghIkrcuiUa2v"",
+  ""object"": ""chat.completion"",
+  ""created"": 1796266296,
+  ""model"": ""gpt-6.1-terra"",
+  ""choices"": [
+    {
+      ""index"": 0,
+      ""message"": {
+        ""role"": ""assistant"",
+        ""content"": ""\""\""\""Add requested header names to the response's Vary header.\n\nPreserve existing entries in their original order. Append requested names\nthat do not already exist in Vary, comparing names case-insensitively.\nRepeated names within newheaders are not deduplicated against one another.\n\nArgs:\n    response: Response whose Vary header is updated in place.\n    newheaders: Iterable of header names to add.\n\""\""\"""",
+        ""refusal"": null,
+        ""annotations"": []
+      },
+      ""finish_reason"": ""stop""
+    }
+  ],
+  ""usage"": {
+    ""prompt_tokens"": 241,
+    ""completion_tokens"": 87,
+    ""total_tokens"": 328,
+    ""prompt_tokens_details"": {
+      ""cached_tokens"": 0,
+      ""cache_write_tokens"": 0,
+      ""audio_tokens"": 0
+    },
+    ""completion_tokens_details"": {
+      ""reasoning_tokens"": 0,
+      ""audio_tokens"": 0,
+      ""accepted_prediction_tokens"": 0,
+      ""rejected_prediction_tokens"": 0
+    }
+  },
+  ""service_tier"": ""default"",
+  ""system_fingerprint"": null
+}
+",241,0,87,0,stop,0.00067600,
+count_frames,completed,gpt-6.1-terra,"R1: Requires filename to be a string and rejects other types via an assertion.
+
+R2: Uses FFmpeg to examine the first video stream and count frames.
+
+R3: Returns an integer representing the frame count found in FFmpeg output.
+
+R4: Updates a progress bar as timestamp information arrives and closes it if initialized.","def count_frames(filename):
+     
+    
+    assert isinstance(filename, str), ""Video path must be a string""
+
+    cmd = [im_ffm.get_ffmpeg_exe(), ""-i"", filename, ""-map"", ""0:v:0"", ""-f"", ""null"", ""-""]
+    logger.debug(""FFMPEG Command: '%s'"", "" "".join(cmd))
+    process = subprocess.Popen(cmd,
+                               stderr=subprocess.STDOUT,
+                               stdout=subprocess.PIPE,
+                               universal_newlines=True)
+    pbar = None
+    duration = None
+    init_tqdm = False
+    update = 0
+    frames = 0
+    while True:
+        output = process.stdout.readline().strip()
+        if output == """" and process.poll() is not None:
+            break
+
+        if output.startswith(""Duration:""):
+            logger.debug(""Duration line: %s"", output)
+            idx = output.find(""Duration:"") + len(""Duration:"")
+            duration = int(convert_to_secs(*output[idx:].split("","", 1)[0].strip().split("":"")))
+            logger.debug(""duration: %s"", duration)
+        if output.startswith(""frame=""):
+            logger.debug(""frame line: %s"", output)
+            if not init_tqdm:
+                logger.debug(""Initializing tqdm"")
+                pbar = tqdm(desc=""Counting Video Frames"", total=duration, unit=""secs"")
+                init_tqdm = True
+            time_idx = output.find(""time="") + len(""time="")
+            frame_idx = output.find(""frame="") + len(""frame="")
+            frames = int(output[frame_idx:].strip().split("" "")[0].strip())
+            vid_time = int(convert_to_secs(*output[time_idx:].split("" "")[0].strip().split("":"")))
+            logger.debug(""frames: %s, vid_time: %s"", frames, vid_time)
+            prev_update = update
+            update = vid_time
+            pbar.update(update - prev_update)
+    if pbar is not None:
+        pbar.close()
+    return_code = process.poll()
+    logger.debug(""Return code: %s, frames: %s"", return_code, frames)
+    return frames","You are a documentation generating model. Your job is to generate documentation
+
+Using the Python code and requirements given, write Python docstrings that accurately describe the functions behavior
+
+Include information that is necessary to preserve the requirements.
+
+Do not make any changes to the code and return only the generated docstring
+
+**Requirements**
+
+____________________
+
+R1: Requires filename to be a string and rejects other types via an assertion.
+
+R2: Uses FFmpeg to examine the first video stream and count frames.
+
+R3: Returns an integer representing the frame count found in FFmpeg output.
+
+R4: Updates a progress bar as timestamp information arrives and closes it if initialized.
+
+**Python Functions**
+
+____________________
+
+```python
+def count_frames(filename):
+     
+    
+    assert isinstance(filename, str), ""Video path must be a string""
+
+    cmd = [im_ffm.get_ffmpeg_exe(), ""-i"", filename, ""-map"", ""0:v:0"", ""-f"", ""null"", ""-""]
+    logger.debug(""FFMPEG Command: '%s'"", "" "".join(cmd))
+    process = subprocess.Popen(cmd,
+                               stderr=subprocess.STDOUT,
+                               stdout=subprocess.PIPE,
+                               universal_newlines=True)
+    pbar = None
+    duration = None
+    init_tqdm = False
+    update = 0
+    frames = 0
+    while True:
+        output = process.stdout.readline().strip()
+        if output == """" and process.poll() is not None:
+            break
+
+        if output.startswith(""Duration:""):
+            logger.debug(""Duration line: %s"", output)
+            idx = output.find(""Duration:"") + len(""Duration:"")
+            duration = int(convert_to_secs(*output[idx:].split("","", 1)[0].strip().split("":"")))
+            logger.debug(""duration: %s"", duration)
+        if output.startswith(""frame=""):
+            logger.debug(""frame line: %s"", output)
+            if not init_tqdm:
+                logger.debug(""Initializing tqdm"")
+                pbar = tqdm(desc=""Counting Video Frames"", total=duration, unit=""secs"")
+                init_tqdm = True
+            time_idx = output.find(""time="") + len(""time="")
+            frame_idx = output.find(""frame="") + len(""frame="")
+            frames = int(output[frame_idx:].strip().split("" "")[0].strip())
+            vid_time = int(convert_to_secs(*output[time_idx:].split("" "")[0].strip().split("":"")))
+            logger.debug(""frames: %s, vid_time: %s"", frames, vid_time)
+            prev_update = update
+            update = vid_time
+            pbar.update(update - prev_update)
+    if pbar is not None:
+        pbar.close()
+    return_code = process.poll()
+    logger.debug(""Return code: %s, frames: %s"", return_code, frames)
+    return frames
+```",1878c36ead57cb0e20d63d385e0f3b09c22090e30f65f85353d9f6d5645a6fb5,"{""model"": ""gpt-6.1-terra"", ""messages"": [{""role"": ""user"", ""content"": ""You are a documentation generating model. Your job is to generate documentation\n\nUsing the Python code and requirements given, write Python docstrings that accurately describe the functions behavior\n\nInclude information that is necessary to preserve the requirements.\n\nDo not make any changes to the code and return only the generated docstring\n\n**Requirements**\n\n____________________\n\nR1: Requires filename to be a string and rejects other types via an assertion.\n\nR2: Uses FFmpeg to examine the first video stream and count frames.\n\nR3: Returns an integer representing the frame count found in FFmpeg output.\n\nR4: Updates a progress bar as timestamp information arrives and closes it if initialized.\n\n**Python Functions**\n\n____________________\n\n```python\ndef count_frames(filename):\n     \n    \n    assert isinstance(filename, str), \""Video path must be a string\""\n\n    cmd = [im_ffm.get_ffmpeg_exe(), \""-i\"", filename, \""-map\"", \""0:v:0\"", \""-f\"", \""null\"", \""-\""]\n    logger.debug(\""FFMPEG Command: '%s'\"", \"" \"".join(cmd))\n    process = subprocess.Popen(cmd,\n                               stderr=subprocess.STDOUT,\n                               stdout=subprocess.PIPE,\n                               universal_newlines=True)\n    pbar = None\n    duration = None\n    init_tqdm = False\n    update = 0\n    frames = 0\n    while True:\n        output = process.stdout.readline().strip()\n        if output == \""\"" and process.poll() is not None:\n            break\n\n        if output.startswith(\""Duration:\""):\n            logger.debug(\""Duration line: %s\"", output)\n            idx = output.find(\""Duration:\"") + len(\""Duration:\"")\n            duration = int(convert_to_secs(*output[idx:].split(\"",\"", 1)[0].strip().split(\"":\"")))\n            logger.debug(\""duration: %s\"", duration)\n        if output.startswith(\""frame=\""):\n            logger.debug(\""frame line: %s\"", output)\n            if not init_tqdm:\n                logger.debug(\""Initializing tqdm\"")\n                pbar = tqdm(desc=\""Counting Video Frames\"", total=duration, unit=\""secs\"")\n                init_tqdm = True\n            time_idx = output.find(\""time=\"") + len(\""time=\"")\n            frame_idx = output.find(\""frame=\"") + len(\""frame=\"")\n            frames = int(output[frame_idx:].strip().split(\"" \"")[0].strip())\n            vid_time = int(convert_to_secs(*output[time_idx:].split(\"" \"")[0].strip().split(\"":\"")))\n            logger.debug(\""frames: %s, vid_time: %s\"", frames, vid_time)\n            prev_update = update\n            update = vid_time\n            pbar.update(update - prev_update)\n    if pbar is not None:\n        pbar.close()\n    return_code = process.poll()\n    logger.debug(\""Return code: %s, frames: %s\"", return_code, frames)\n    return frames\n```""}], ""temperature"": 0.0, ""seed"": 5090, ""reasoning_effort"": ""none""}","""""""Count frames in the first video stream using FFmpeg.
+
+Read FFmpeg's output for frame counts and timestamps, updating a progress
+bar as timestamps arrive. Close the progress bar if it was initialized.
+
+Args:
+    filename (str): Path to the video file.
+
+Returns:
+    int: The last frame count reported by FFmpeg, or 0 if none was found.
+
+Raises:
+    AssertionError: If filename is not a string.
+""""""","{
+  ""id"": ""chatcmpl-EqrD0uc4tG9TC6FOICTxMKWdhUY8s"",
+  ""object"": ""chat.completion"",
+  ""created"": 1796266298,
+  ""model"": ""gpt-6.1-terra"",
+  ""choices"": [
+    {
+      ""index"": 0,
+      ""message"": {
+        ""role"": ""assistant"",
+        ""content"": ""\""\""\""Count frames in the first video stream using FFmpeg.\n\nRead FFmpeg's output for frame counts and timestamps, updating a progress\nbar as timestamps arrive. Close the progress bar if it was initialized.\n\nArgs:\n    filename (str): Path to the video file.\n\nReturns:\n    int: The last frame count reported by FFmpeg, or 0 if none was found.\n\nRaises:\n    AssertionError: If filename is not a string.\n\""\""\"""",
+        ""refusal"": null,
+        ""annotations"": []
+      },
+      ""finish_reason"": ""stop""
+    }
+  ],
+  ""usage"": {
+    ""prompt_tokens"": 596,
+    ""completion_tokens"": 93,
+    ""total_tokens"": 689,
+    ""prompt_tokens_details"": {
+      ""cached_tokens"": 0,
+      ""cache_write_tokens"": 0,
+      ""audio_tokens"": 0
+    },
+    ""completion_tokens_details"": {
+      ""reasoning_tokens"": 0,
+      ""audio_tokens"": 0,
+      ""accepted_prediction_tokens"": 0,
+      ""rejected_prediction_tokens"": 0
+    }
+  },
+  ""service_tier"": ""default"",
+  ""system_fingerprint"": null
+}
+",596,0,93,0,stop,0.00106100,
+iri_to_uri,completed,gpt-6.1-terra,"R1: Returns None unchanged for a None input.
+
+R2: Accepts Unicode text or UTF-8 bytes and prepares bytes for URI encoding.
+
+R3: Percent-encodes characters that are not safe for URI use.
+
+R4: Preserves the specified safe characters, including /, #, and %, without re-encoding them.","def iri_to_uri(iri):
+    
+    
+    
+    if iri is None:
+        return iri
+    return quote(force_bytes(iri), safe=b""/#%[]=:;$&()+,!?*@'~"")","You are a documentation generating model. Your job is to generate documentation
+
+Using the Python code and requirements given, write Python docstrings that accurately describe the functions behavior
+
+Include information that is necessary to preserve the requirements.
+
+Do not make any changes to the code and return only the generated docstring
+
+**Requirements**
+
+____________________
+
+R1: Returns None unchanged for a None input.
+
+R2: Accepts Unicode text or UTF-8 bytes and prepares bytes for URI encoding.
+
+R3: Percent-encodes characters that are not safe for URI use.
+
+R4: Preserves the specified safe characters, including /, #, and %, without re-encoding them.
+
+**Python Functions**
+
+____________________
+
+```python
+def iri_to_uri(iri):
+    
+    
+    
+    if iri is None:
+        return iri
+    return quote(force_bytes(iri), safe=b""/#%[]=:;$&()+,!?*@'~"")
+```",065ecb589e0cff706b6a2df2882a340a97761bf6faebba19b992fd4aadf7ca1f,"{""model"": ""gpt-6.1-terra"", ""messages"": [{""role"": ""user"", ""content"": ""You are a documentation generating model. Your job is to generate documentation\n\nUsing the Python code and requirements given, write Python docstrings that accurately describe the functions behavior\n\nInclude information that is necessary to preserve the requirements.\n\nDo not make any changes to the code and return only the generated docstring\n\n**Requirements**\n\n____________________\n\nR1: Returns None unchanged for a None input.\n\nR2: Accepts Unicode text or UTF-8 bytes and prepares bytes for URI encoding.\n\nR3: Percent-encodes characters that are not safe for URI use.\n\nR4: Preserves the specified safe characters, including /, #, and %, without re-encoding them.\n\n**Python Functions**\n\n____________________\n\n```python\ndef iri_to_uri(iri):\n    \n    \n    \n    if iri is None:\n        return iri\n    return quote(force_bytes(iri), safe=b\""/#%[]=:;$&()+,!?*@'~\"")\n```""}], ""temperature"": 0.0, ""seed"": 5090, ""reasoning_effort"": ""none""}","""""""Convert an IRI to a URI by percent-encoding unsafe characters.
+
+Return None unchanged. Accept Unicode text or UTF-8 bytes, converting
+text to bytes before encoding. Preserve the safe characters
+``/#%[]=:;$&()+,!?*@'~`` without re-encoding them.
+""""""","{
+  ""id"": ""chatcmpl-EqrD38SP4hI4fQuJxyy7vaGAhr2HA"",
+  ""object"": ""chat.completion"",
+  ""created"": 1796266301,
+  ""model"": ""gpt-6.1-terra"",
+  ""choices"": [
+    {
+      ""index"": 0,
+      ""message"": {
+        ""role"": ""assistant"",
+        ""content"": ""\""\""\""Convert an IRI to a URI by percent-encoding unsafe characters.\n\nReturn None unchanged. Accept Unicode text or UTF-8 bytes, converting\ntext to bytes before encoding. Preserve the safe characters\n``/#%[]=:;$&()+,!?*@'~`` without re-encoding them.\n\""\""\"""",
+        ""refusal"": null,
+        ""annotations"": []
+      },
+      ""finish_reason"": ""stop""
+    }
+  ],
+  ""usage"": {
+    ""prompt_tokens"": 193,
+    ""completion_tokens"": 65,
+    ""total_tokens"": 258,
+    ""prompt_tokens_details"": {
+      ""cached_tokens"": 0,
+      ""cache_write_tokens"": 0,
+      ""audio_tokens"": 0
+    },
+    ""completion_tokens_details"": {
+      ""reasoning_tokens"": 0,
+      ""audio_tokens"": 0,
+      ""accepted_prediction_tokens"": 0,
+      ""rejected_prediction_tokens"": 0
+    }
+  },
+  ""service_tier"": ""default"",
+  ""system_fingerprint"": null
+}
+",193,0,65,0,stop,0.00051800,
+urlencode,completed,gpt-6.1-terra,"R1: Accepts mappings or sequences of key/value pairs and produces a query string.
+
+R2: Preserves pair order when input is a sequence of two-element tuples.
+
+R3: Emits one key/value pair per sequence element when doseq=True.
+
+R4: Accepts byte or string components and forwards safe, encoding, and errors to quoting operations as appropriate.","def urlencode(query, doseq=False, safe='', encoding=None, errors=None):
+    
+    
+
+    if hasattr(query, ""items""):
+        query = query.items()
+    else:
+        try:
+            if len(query) and not isinstance(query[0], tuple):
+                raise TypeError
+        except TypeError:
+            ty, va, tb = sys.exc_info()
+            raise TypeError(""not a valid non-string sequence ""
+                            ""or mapping object"").with_traceback(tb)
+
+    l = []
+    if not doseq:
+        for k, v in query:
+            if isinstance(k, bytes):
+                k = quote_plus(k, safe)
+            else:
+                k = quote_plus(str(k), safe, encoding, errors)
+
+            if isinstance(v, bytes):
+                v = quote_plus(v, safe)
+            else:
+                v = quote_plus(str(v), safe, encoding, errors)
+            l.append(k + '=' + v)
+    else:
+        for k, v in query:
+            if isinstance(k, bytes):
+                k = quote_plus(k, safe)
+            else:
+                k = quote_plus(str(k), safe, encoding, errors)
+
+            if isinstance(v, bytes):
+                v = quote_plus(v, safe)
+                l.append(k + '=' + v)
+            elif isinstance(v, str):
+                v = quote_plus(v, safe, encoding, errors)
+                l.append(k + '=' + v)
+            else:
+                try:
+                    x = len(v)
+                except TypeError:
+                    v = quote_plus(str(v), safe, encoding, errors)
+                    l.append(k + '=' + v)
+                else:
+                    for elt in v:
+                        if isinstance(elt, bytes):
+                            elt = quote_plus(elt, safe)
+                        else:
+                            elt = quote_plus(str(elt), safe, encoding, errors)
+                        l.append(k + '=' + elt)
+    return '&'.join(l)","You are a documentation generating model. Your job is to generate documentation
+
+Using the Python code and requirements given, write Python docstrings that accurately describe the functions behavior
+
+Include information that is necessary to preserve the requirements.
+
+Do not make any changes to the code and return only the generated docstring
+
+**Requirements**
+
+____________________
+
+R1: Accepts mappings or sequences of key/value pairs and produces a query string.
+
+R2: Preserves pair order when input is a sequence of two-element tuples.
+
+R3: Emits one key/value pair per sequence element when doseq=True.
+
+R4: Accepts byte or string components and forwards safe, encoding, and errors to quoting operations as appropriate.
+
+**Python Functions**
+
+____________________
+
+```python
+def urlencode(query, doseq=False, safe='', encoding=None, errors=None):
+    
+    
+
+    if hasattr(query, ""items""):
+        query = query.items()
+    else:
+        try:
+            if len(query) and not isinstance(query[0], tuple):
+                raise TypeError
+        except TypeError:
+            ty, va, tb = sys.exc_info()
+            raise TypeError(""not a valid non-string sequence ""
+                            ""or mapping object"").with_traceback(tb)
+
+    l = []
+    if not doseq:
+        for k, v in query:
+            if isinstance(k, bytes):
+                k = quote_plus(k, safe)
+            else:
+                k = quote_plus(str(k), safe, encoding, errors)
+
+            if isinstance(v, bytes):
+                v = quote_plus(v, safe)
+            else:
+                v = quote_plus(str(v), safe, encoding, errors)
+            l.append(k + '=' + v)
+    else:
+        for k, v in query:
+            if isinstance(k, bytes):
+                k = quote_plus(k, safe)
+            else:
+                k = quote_plus(str(k), safe, encoding, errors)
+
+            if isinstance(v, bytes):
+                v = quote_plus(v, safe)
+                l.append(k + '=' + v)
+            elif isinstance(v, str):
+                v = quote_plus(v, safe, encoding, errors)
+                l.append(k + '=' + v)
+            else:
+                try:
+                    x = len(v)
+                except TypeError:
+                    v = quote_plus(str(v), safe, encoding, errors)
+                    l.append(k + '=' + v)
+                else:
+                    for elt in v:
+                        if isinstance(elt, bytes):
+                            elt = quote_plus(elt, safe)
+                        else:
+                            elt = quote_plus(str(elt), safe, encoding, errors)
+                        l.append(k + '=' + elt)
+    return '&'.join(l)
+```",b56d556e8063cd36a2b26373417f412c5395b99f0a088a72c36363acc113be3e,"{""model"": ""gpt-6.1-terra"", ""messages"": [{""role"": ""user"", ""content"": ""You are a documentation generating model. Your job is to generate documentation\n\nUsing the Python code and requirements given, write Python docstrings that accurately describe the functions behavior\n\nInclude information that is necessary to preserve the requirements.\n\nDo not make any changes to the code and return only the generated docstring\n\n**Requirements**\n\n____________________\n\nR1: Accepts mappings or sequences of key/value pairs and produces a query string.\n\nR2: Preserves pair order when input is a sequence of two-element tuples.\n\nR3: Emits one key/value pair per sequence element when doseq=True.\n\nR4: Accepts byte or string components and forwards safe, encoding, and errors to quoting operations as appropriate.\n\n**Python Functions**\n\n____________________\n\n```python\ndef urlencode(query, doseq=False, safe='', encoding=None, errors=None):\n    \n    \n\n    if hasattr(query, \""items\""):\n        query = query.items()\n    else:\n        try:\n            if len(query) and not isinstance(query[0], tuple):\n                raise TypeError\n        except TypeError:\n            ty, va, tb = sys.exc_info()\n            raise TypeError(\""not a valid non-string sequence \""\n                            \""or mapping object\"").with_traceback(tb)\n\n    l = []\n    if not doseq:\n        for k, v in query:\n            if isinstance(k, bytes):\n                k = quote_plus(k, safe)\n            else:\n                k = quote_plus(str(k), safe, encoding, errors)\n\n            if isinstance(v, bytes):\n                v = quote_plus(v, safe)\n            else:\n                v = quote_plus(str(v), safe, encoding, errors)\n            l.append(k + '=' + v)\n    else:\n        for k, v in query:\n            if isinstance(k, bytes):\n                k = quote_plus(k, safe)\n            else:\n                k = quote_plus(str(k), safe, encoding, errors)\n\n            if isinstance(v, bytes):\n                v = quote_plus(v, safe)\n                l.append(k + '=' + v)\n            elif isinstance(v, str):\n                v = quote_plus(v, safe, encoding, errors)\n                l.append(k + '=' + v)\n            else:\n                try:\n                    x = len(v)\n                except TypeError:\n                    v = quote_plus(str(v), safe, encoding, errors)\n                    l.append(k + '=' + v)\n                else:\n                    for elt in v:\n                        if isinstance(elt, bytes):\n                            elt = quote_plus(elt, safe)\n                        else:\n                            elt = quote_plus(str(elt), safe, encoding, errors)\n                        l.append(k + '=' + elt)\n    return '&'.join(l)\n```""}], ""temperature"": 0.0, ""seed"": 5090, ""reasoning_effort"": ""none""}","""""""Encode a mapping or sequence of key/value pairs as a query string.
+
+A sequence of two-element tuples retains its pair order. When doseq is
+true, non-string sequence values produce one pair per element; otherwise,
+each value produces one pair.
+
+Keys and values may be bytes or strings; other components are converted
+to strings. Quoting uses quote_plus, passing safe for all components and
+encoding and errors for non-byte components.
+
+Raises:
+    TypeError: If query is not a valid mapping or sequence of pairs.
+""""""","{
+  ""id"": ""chatcmpl-EqrD5drdMHkK0vXRKVLx3A2iBwfvy"",
+  ""object"": ""chat.completion"",
+  ""created"": 1796266303,
+  ""model"": ""gpt-6.1-terra"",
+  ""choices"": [
+    {
+      ""index"": 0,
+      ""message"": {
+        ""role"": ""assistant"",
+        ""content"": ""\""\""\""Encode a mapping or sequence of key/value pairs as a query string.\n\nA sequence of two-element tuples retains its pair order. When doseq is\ntrue, non-string sequence values produce one pair per element; otherwise,\neach value produces one pair.\n\nKeys and values may be bytes or strings; other components are converted\nto strings. Quoting uses quote_plus, passing safe for all components and\nencoding and errors for non-byte components.\n\nRaises:\n    TypeError: If query is not a valid mapping or sequence of pairs.\n\""\""\"""",
+        ""refusal"": null,
+        ""annotations"": []
+      },
+      ""finish_reason"": ""stop""
+    }
+  ],
+  ""usage"": {
+    ""prompt_tokens"": 544,
+    ""completion_tokens"": 111,
+    ""total_tokens"": 655,
+    ""prompt_tokens_details"": {
+      ""cached_tokens"": 0,
+      ""cache_write_tokens"": 0,
+      ""audio_tokens"": 0
+    },
+    ""completion_tokens_details"": {
+      ""reasoning_tokens"": 0,
+      ""audio_tokens"": 0,
+      ""accepted_prediction_tokens"": 0,
+      ""rejected_prediction_tokens"": 0
+    }
+  },
+  ""service_tier"": ""default"",
+  ""system_fingerprint"": null
+}
+",544,0,111,0,stop,0.00109900,
+lab2xyz,completed,gpt-6.1-terra,"R1: Converts CIE Lab image channels to CIE XYZ channels.
+
+R2: Requires a three-channel, three-dimensional input image; invalid shapes are rejected by the preparation helper.
+
+R3: Produces an XYZ image retaining the input spatial dimensions.
+
+R4: Uses the D65 illuminant and 2-degree observer reference-white scaling by default.","def lab2xyz(lab):
+    
+
+    
+
+    arr = _prepare_colorarray(lab).copy()
+
+    L, a, b = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
+    y = (L + 16.) / 116.
+    x = (a / 500.) + y
+    z = y - (b / 200.)
+
+    out = np.dstack([x, y, z])
+
+    mask = out > 0.2068966
+    out[mask] = np.power(out[mask], 3.)
+    out[~mask] = (out[~mask] - 16.0 / 116.) / 7.787
+
+    out *= lab_ref_white
+    return out","You are a documentation generating model. Your job is to generate documentation
+
+Using the Python code and requirements given, write Python docstrings that accurately describe the functions behavior
+
+Include information that is necessary to preserve the requirements.
+
+Do not make any changes to the code and return only the generated docstring
+
+**Requirements**
+
+____________________
+
+R1: Converts CIE Lab image channels to CIE XYZ channels.
+
+R2: Requires a three-channel, three-dimensional input image; invalid shapes are rejected by the preparation helper.
+
+R3: Produces an XYZ image retaining the input spatial dimensions.
+
+R4: Uses the D65 illuminant and 2-degree observer reference-white scaling by default.
+
+**Python Functions**
+
+____________________
+
+```python
+def lab2xyz(lab):
+    
+
+    
+
+    arr = _prepare_colorarray(lab).copy()
+
+    L, a, b = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]
+    y = (L + 16.) / 116.
+    x = (a / 500.) + y
+    z = y - (b / 200.)
+
+    out = np.dstack([x, y, z])
+
+    mask = out > 0.2068966
+    out[mask] = np.power(out[mask], 3.)
+    out[~mask] = (out[~mask] - 16.0 / 116.) / 7.787
+
+    out *= lab_ref_white
+    return out
+```",72521b9420dd6852c6189cfa1c34fa0ffc688ff880d76d5b356886a8824aafeb,"{""model"": ""gpt-6.1-terra"", ""messages"": [{""role"": ""user"", ""content"": ""You are a documentation generating model. Your job is to generate documentation\n\nUsing the Python code and requirements given, write Python docstrings that accurately describe the functions behavior\n\nInclude information that is necessary to preserve the requirements.\n\nDo not make any changes to the code and return only the generated docstring\n\n**Requirements**\n\n____________________\n\nR1: Converts CIE Lab image channels to CIE XYZ channels.\n\nR2: Requires a three-channel, three-dimensional input image; invalid shapes are rejected by the preparation helper.\n\nR3: Produces an XYZ image retaining the input spatial dimensions.\n\nR4: Uses the D65 illuminant and 2-degree observer reference-white scaling by default.\n\n**Python Functions**\n\n____________________\n\n```python\ndef lab2xyz(lab):\n    \n\n    \n\n    arr = _prepare_colorarray(lab).copy()\n\n    L, a, b = arr[:, :, 0], arr[:, :, 1], arr[:, :, 2]\n    y = (L + 16.) / 116.\n    x = (a / 500.) + y\n    z = y - (b / 200.)\n\n    out = np.dstack([x, y, z])\n\n    mask = out > 0.2068966\n    out[mask] = np.power(out[mask], 3.)\n    out[~mask] = (out[~mask] - 16.0 / 116.) / 7.787\n\n    out *= lab_ref_white\n    return out\n```""}], ""temperature"": 0.0, ""seed"": 5090, ""reasoning_effort"": ""none""}","""""""Convert a CIE Lab image to CIE XYZ.
+
+Parameters
+----------
+lab : array-like
+    Three-dimensional image with three Lab channels in the last dimension.
+    Invalid shapes are rejected by the preparation helper.
+
+Returns
+-------
+xyz : ndarray
+    XYZ image with the same spatial dimensions as the input and three
+    channels in the last dimension.
+
+Notes
+-----
+The conversion uses D65 illuminant and 2-degree observer reference-white
+scaling by default.
+""""""","{
+  ""id"": ""chatcmpl-EqrD7W9gr7k0X9wtla5mOh33zg15V"",
+  ""object"": ""chat.completion"",
+  ""created"": 1796266305,
+  ""model"": ""gpt-6.1-terra"",
+  ""choices"": [
+    {
+      ""index"": 0,
+      ""message"": {
+        ""role"": ""assistant"",
+        ""content"": ""\""\""\""Convert a CIE Lab image to CIE XYZ.\n\nParameters\n----------\nlab : array-like\n    Three-dimensional image with three Lab channels in the last dimension.\n    Invalid shapes are rejected by the preparation helper.\n\nReturns\n-------\nxyz : ndarray\n    XYZ image with the same spatial dimensions as the input and three\n    channels in the last dimension.\n\nNotes\n-----\nThe conversion uses D65 illuminant and 2-degree observer reference-white\nscaling by default.\n\""\""\"""",
+        ""refusal"": null,
+        ""annotations"": []
+      },
+      ""finish_reason"": ""stop""
+    }
+  ],
+  ""usage"": {
+    ""prompt_tokens"": 314,
+    ""completion_tokens"": 98,
+    ""total_tokens"": 412,
+    ""prompt_tokens_details"": {
+      ""cached_tokens"": 0,
+      ""cache_write_tokens"": 0,
+      ""audio_tokens"": 0
+    },
+    ""completion_tokens_details"": {
+      ""reasoning_tokens"": 0,
+      ""audio_tokens"": 0,
+      ""accepted_prediction_tokens"": 0,
+      ""rejected_prediction_tokens"": 0
+    }
+  },
+  ""service_tier"": ""default"",
+  ""system_fingerprint"": null
+}
+",314,0,98,0,stop,0.00080400,
+audio_overlay,completed,gpt-6.1-terra,"R1: Overlays the supplied AudioSegment starting at the requested position.
+
+R2: Keeps the base audio before the overlay position unchanged.
+
+R3: Supports one overlay by default and repeated overlays via loop or times.
+
+R4: With times=0, performs no overlay and returns a separate segment rather than mutating the original.","def overlay(self, seg, position=0, loop=False, times=None):
+        
+        
+        
+
+        if loop:
+            times = -1
+        elif times is None:
+            times = 1
+        elif times == 0:
+            return self._spawn(self._data)
+
+        output = StringIO()
+
+        seg1, seg2 = AudioSegment._sync(self, seg)
+        sample_width = seg1.sample_width
+        spawn = seg1._spawn
+
+        output.write(seg1[:position]._data)
+
+        seg1 = seg1[position:]._data
+        seg2 = seg2._data
+        pos = 0
+        seg1_len = len(seg1)
+        seg2_len = len(seg2)
+        while times:
+            remaining = max(0, seg1_len - pos)
+            if seg2_len >= remaining:
+                seg2 = seg2[:remaining]
+                seg2_len = remaining
+                times = 1
+
+            output.write(audioop.add(seg1[pos:pos + seg2_len], seg2,
+                                     sample_width))
+            pos += seg2_len
+
+            times -= 1
+
+        output.write(seg1[pos:])
+
+        return spawn(data=output)","You are a documentation generating model. Your job is to generate documentation
+
+Using the Python code and requirements given, write Python docstrings that accurately describe the functions behavior
+
+Include information that is necessary to preserve the requirements.
+
+Do not make any changes to the code and return only the generated docstring
+
+**Requirements**
+
+____________________
+
+R1: Overlays the supplied AudioSegment starting at the requested position.
+
+R2: Keeps the base audio before the overlay position unchanged.
+
+R3: Supports one overlay by default and repeated overlays via loop or times.
+
+R4: With times=0, performs no overlay and returns a separate segment rather than mutating the original.
+
+**Python Functions**
+
+____________________
+
+```python
+def overlay(self, seg, position=0, loop=False, times=None):
+        
+        
+        
+
+        if loop:
+            times = -1
+        elif times is None:
+            times = 1
+        elif times == 0:
+            return self._spawn(self._data)
+
+        output = StringIO()
+
+        seg1, seg2 = AudioSegment._sync(self, seg)
+        sample_width = seg1.sample_width
+        spawn = seg1._spawn
+
+        output.write(seg1[:position]._data)
+
+        seg1 = seg1[position:]._data
+        seg2 = seg2._data
+        pos = 0
+        seg1_len = len(seg1)
+        seg2_len = len(seg2)
+        while times:
+            remaining = max(0, seg1_len - pos)
+            if seg2_len >= remaining:
+                seg2 = seg2[:remaining]
+                seg2_len = remaining
+                times = 1
+
+            output.write(audioop.add(seg1[pos:pos + seg2_len], seg2,
+                                     sample_width))
+            pos += seg2_len
+
+            times -= 1
+
+        output.write(seg1[pos:])
+
+        return spawn(data=output)
+```",6a889009a55dc4f14b51cfb07d4f7568f2d4fadec77582eda180ed00c7e8d0fa,"{""model"": ""gpt-6.1-terra"", ""messages"": [{""role"": ""user"", ""content"": ""You are a documentation generating model. Your job is to generate documentation\n\nUsing the Python code and requirements given, write Python docstrings that accurately describe the functions behavior\n\nInclude information that is necessary to preserve the requirements.\n\nDo not make any changes to the code and return only the generated docstring\n\n**Requirements**\n\n____________________\n\nR1: Overlays the supplied AudioSegment starting at the requested position.\n\nR2: Keeps the base audio before the overlay position unchanged.\n\nR3: Supports one overlay by default and repeated overlays via loop or times.\n\nR4: With times=0, performs no overlay and returns a separate segment rather than mutating the original.\n\n**Python Functions**\n\n____________________\n\n```python\ndef overlay(self, seg, position=0, loop=False, times=None):\n        \n        \n        \n\n        if loop:\n            times = -1\n        elif times is None:\n            times = 1\n        elif times == 0:\n            return self._spawn(self._data)\n\n        output = StringIO()\n\n        seg1, seg2 = AudioSegment._sync(self, seg)\n        sample_width = seg1.sample_width\n        spawn = seg1._spawn\n\n        output.write(seg1[:position]._data)\n\n        seg1 = seg1[position:]._data\n        seg2 = seg2._data\n        pos = 0\n        seg1_len = len(seg1)\n        seg2_len = len(seg2)\n        while times:\n            remaining = max(0, seg1_len - pos)\n            if seg2_len >= remaining:\n                seg2 = seg2[:remaining]\n                seg2_len = remaining\n                times = 1\n\n            output.write(audioop.add(seg1[pos:pos + seg2_len], seg2,\n                                     sample_width))\n            pos += seg2_len\n\n            times -= 1\n\n        output.write(seg1[pos:])\n\n        return spawn(data=output)\n```""}], ""temperature"": 0.0, ""seed"": 5090, ""reasoning_effort"": ""none""}","""""""Overlay an AudioSegment onto this segment starting at position.
+
+The base audio before position is unchanged. By default, the supplied
+segment is overlaid once; times specifies the number of consecutive
+overlays, and loop=True repeats it to the end of the base segment.
+Overlays are truncated at the end of the base segment.
+
+If times is 0 and loop is False, return a separate segment with the
+original audio unchanged. The original segment is not mutated.
+
+Args:
+    seg: AudioSegment to overlay.
+    position: Start position in milliseconds.
+    loop: Repeat the overlay to the end, overriding times.
+    times: Number of consecutive overlays; defaults to one.
+
+Returns:
+    A new AudioSegment containing the resulting audio.
+""""""","{
+  ""id"": ""chatcmpl-EqrDAwHB61ud44boZyjbToKTXnBzF"",
+  ""object"": ""chat.completion"",
+  ""created"": 1796266308,
+  ""model"": ""gpt-6.1-terra"",
+  ""choices"": [
+    {
+      ""index"": 0,
+      ""message"": {
+        ""role"": ""assistant"",
+        ""content"": ""\""\""\""Overlay an AudioSegment onto this segment starting at position.\n\nThe base audio before position is unchanged. By default, the supplied\nsegment is overlaid once; times specifies the number of consecutive\noverlays, and loop=True repeats it to the end of the base segment.\nOverlays are truncated at the end of the base segment.\n\nIf times is 0 and loop is False, return a separate segment with the\noriginal audio unchanged. The original segment is not mutated.\n\nArgs:\n    seg: AudioSegment to overlay.\n    position: Start position in milliseconds.\n    loop: Repeat the overlay to the end, overriding times.\n    times: Number of consecutive overlays; defaults to one.\n\nReturns:\n    A new AudioSegment containing the resulting audio.\n\""\""\"""",
+        ""refusal"": null,
+        ""annotations"": []
+      },
+      ""finish_reason"": ""stop""
+    }
+  ],
+  ""usage"": {
+    ""prompt_tokens"": 395,
+    ""completion_tokens"": 154,
+    ""total_tokens"": 549,
+    ""prompt_tokens_details"": {
+      ""cached_tokens"": 0,
+      ""cache_write_tokens"": 0,
+      ""audio_tokens"": 0
+    },
+    ""completion_tokens_details"": {
+      ""reasoning_tokens"": 0,
+      ""audio_tokens"": 0,
+      ""accepted_prediction_tokens"": 0,
+      ""rejected_prediction_tokens"": 0
+    }
+  },
+  ""service_tier"": ""default"",
+  ""system_fingerprint"": null
+}
+",395,0,154,0,stop,0.00116500,
+info,completed,gpt-6.1-terra,"R1: With no name, returns information about available corpora and models.
+
+R2: With a valid name, returns detailed information about that corpus or model.
+
+R3: Raises ValueError when a specified name is not found.
+
+R4: By default filters out entries with latest=False; setting show_only_latest=False includes them.","def info(name=None, show_only_latest=True):
+    
+
+    
+    information = json.loads(urlopen(DATA_LIST_URL).read().decode(""utf-8""))
+
+    if name is not None:
+        corpora = information['corpora']
+        models = information['models']
+        if name in corpora:
+            return information['corpora'][name]
+        elif name in models:
+            return information['models'][name]
+        else:
+            raise ValueError(""Incorrect model/corpus name"")
+
+    if not show_only_latest:
+        return information
+
+    return {
+        ""corpora"": {name: data for (name, data) in information['corpora'].items() if data.get(""latest"", True)},
+        ""models"": {name: data for (name, data) in information['models'].items() if data.get(""latest"", True)}
+    }","You are a documentation generating model. Your job is to generate documentation
+
+Using the Python code and requirements given, write Python docstrings that accurately describe the functions behavior
+
+Include information that is necessary to preserve the requirements.
+
+Do not make any changes to the code and return only the generated docstring
+
+**Requirements**
+
+____________________
+
+R1: With no name, returns information about available corpora and models.
+
+R2: With a valid name, returns detailed information about that corpus or model.
+
+R3: Raises ValueError when a specified name is not found.
+
+R4: By default filters out entries with latest=False; setting show_only_latest=False includes them.
+
+**Python Functions**
+
+____________________
+
+```python
+def info(name=None, show_only_latest=True):
+    
+
+    
+    information = json.loads(urlopen(DATA_LIST_URL).read().decode(""utf-8""))
+
+    if name is not None:
+        corpora = information['corpora']
+        models = information['models']
+        if name in corpora:
+            return information['corpora'][name]
+        elif name in models:
+            return information['models'][name]
+        else:
+            raise ValueError(""Incorrect model/corpus name"")
+
+    if not show_only_latest:
+        return information
+
+    return {
+        ""corpora"": {name: data for (name, data) in information['corpora'].items() if data.get(""latest"", True)},
+        ""models"": {name: data for (name, data) in information['models'].items() if data.get(""latest"", True)}
+    }
+```",c8b7db517cb67de05faa2d3a6e0ccfeccdb6692ee15343ab40e95247e7b0036e,"{""model"": ""gpt-6.1-terra"", ""messages"": [{""role"": ""user"", ""content"": ""You are a documentation generating model. Your job is to generate documentation\n\nUsing the Python code and requirements given, write Python docstrings that accurately describe the functions behavior\n\nInclude information that is necessary to preserve the requirements.\n\nDo not make any changes to the code and return only the generated docstring\n\n**Requirements**\n\n____________________\n\nR1: With no name, returns information about available corpora and models.\n\nR2: With a valid name, returns detailed information about that corpus or model.\n\nR3: Raises ValueError when a specified name is not found.\n\nR4: By default filters out entries with latest=False; setting show_only_latest=False includes them.\n\n**Python Functions**\n\n____________________\n\n```python\ndef info(name=None, show_only_latest=True):\n    \n\n    \n    information = json.loads(urlopen(DATA_LIST_URL).read().decode(\""utf-8\""))\n\n    if name is not None:\n        corpora = information['corpora']\n        models = information['models']\n        if name in corpora:\n            return information['corpora'][name]\n        elif name in models:\n            return information['models'][name]\n        else:\n            raise ValueError(\""Incorrect model/corpus name\"")\n\n    if not show_only_latest:\n        return information\n\n    return {\n        \""corpora\"": {name: data for (name, data) in information['corpora'].items() if data.get(\""latest\"", True)},\n        \""models\"": {name: data for (name, data) in information['models'].items() if data.get(\""latest\"", True)}\n    }\n```""}], ""temperature"": 0.0, ""seed"": 5090, ""reasoning_effort"": ""none""}","""""""Return information about available corpora and models.
+
+With no name, return the corpora and models, excluding entries marked
+``latest=False`` by default. Set ``show_only_latest=False`` to include
+those entries. Entries without a ``latest`` field are included.
+
+With a name, return detailed information for the matching corpus or
+model, regardless of ``show_only_latest``. If both have the same name,
+the corpus takes precedence.
+
+Args:
+    name: Corpus or model name, or None to list available entries.
+    show_only_latest: Whether to exclude non-latest entries from the list.
+
+Returns:
+    Information for the named entry, or a mapping of corpora and models.
+
+Raises:
+    ValueError: If the specified name is not found.
+""""""","{
+  ""id"": ""chatcmpl-EqrDDWYpxBrvt5VZkSSCK9HHPKgLz"",
+  ""object"": ""chat.completion"",
+  ""created"": 1796266311,
+  ""model"": ""gpt-6.1-terra"",
+  ""choices"": [
+    {
+      ""index"": 0,
+      ""message"": {
+        ""role"": ""assistant"",
+        ""content"": ""\""\""\""Return information about available corpora and models.\n\nWith no name, return the corpora and models, excluding entries marked\n``latest=False`` by default. Set ``show_only_latest=False`` to include\nthose entries. Entries without a ``latest`` field are included.\n\nWith a name, return detailed information for the matching corpus or\nmodel, regardless of ``show_only_latest``. If both have the same name,\nthe corpus takes precedence.\n\nArgs:\n    name: Corpus or model name, or None to list available entries.\n    show_only_latest: Whether to exclude non-latest entries from the list.\n\nReturns:\n    Information for the named entry, or a mapping of corpora and models.\n\nRaises:\n    ValueError: If the specified name is not found.\n\""\""\"""",
+        ""refusal"": null,
+        ""annotations"": []
+      },
+      ""finish_reason"": ""stop""
+    }
+  ],
+  ""usage"": {
+    ""prompt_tokens"": 323,
+    ""completion_tokens"": 159,
+    ""total_tokens"": 482,
+    ""prompt_tokens_details"": {
+      ""cached_tokens"": 0,
+      ""cache_write_tokens"": 0,
+      ""audio_tokens"": 0
+    },
+    ""completion_tokens_details"": {
+      ""reasoning_tokens"": 0,
+      ""audio_tokens"": 0,
+      ""accepted_prediction_tokens"": 0,
+      ""rejected_prediction_tokens"": 0
+    }
+  },
+  ""service_tier"": ""default"",
+  ""system_fingerprint"": null
+}
+",323,0,159,0,stop,0.00111800,
+rotate,completed,gpt-6.1-terra,"R1: Rotates an input image counterclockwise by an angle expressed in degrees.
+
+R2: Uses the center of the image as the rotation origin by default.
+
+R3: Retains original output shape unless resize=True, in which case it calculates a fitting output shape.
+
+R4: Passes the requested interpolation order, boundary mode, and constant-fill value to the image warp operation.","def rotate(image, angle, resize=False, order=1, mode='constant', cval=0.):
+    
+
+    
+
+    rows, cols = image.shape[0], image.shape[1]
+
+    translation = np.array((cols, rows)) / 2. - 0.5
+    tform1 = SimilarityTransform(translation=-translation)
+    tform2 = SimilarityTransform(rotation=np.deg2rad(angle))
+    tform3 = SimilarityTransform(translation=translation)
+    tform = tform1 + tform2 + tform3
+
+    output_shape = None
+    if resize:
+        corners = np.array([[1, 1], [1, rows], [cols, rows], [cols, 1]])
+        corners = tform(corners - 1)
+        minc = corners[:, 0].min()
+        minr = corners[:, 1].min()
+        maxc = corners[:, 0].max()
+        maxr = corners[:, 1].max()
+        out_rows = maxr - minr + 1
+        out_cols = maxc - minc + 1
+        output_shape = np.ceil((out_rows, out_cols))
+
+        translation = ((cols - out_cols) / 2., (rows - out_rows) / 2.)
+        tform4 = SimilarityTransform(translation=translation)
+        tform = tform4 + tform
+
+    return warp(image, tform, output_shape=output_shape, order=order,
+                mode=mode, cval=cval)","You are a documentation generating model. Your job is to generate documentation
+
+Using the Python code and requirements given, write Python docstrings that accurately describe the functions behavior
+
+Include information that is necessary to preserve the requirements.
+
+Do not make any changes to the code and return only the generated docstring
+
+**Requirements**
+
+____________________
+
+R1: Rotates an input image counterclockwise by an angle expressed in degrees.
+
+R2: Uses the center of the image as the rotation origin by default.
+
+R3: Retains original output shape unless resize=True, in which case it calculates a fitting output shape.
+
+R4: Passes the requested interpolation order, boundary mode, and constant-fill value to the image warp operation.
+
+**Python Functions**
+
+____________________
+
+```python
+def rotate(image, angle, resize=False, order=1, mode='constant', cval=0.):
+    
+
+    
+
+    rows, cols = image.shape[0], image.shape[1]
+
+    translation = np.array((cols, rows)) / 2. - 0.5
+    tform1 = SimilarityTransform(translation=-translation)
+    tform2 = SimilarityTransform(rotation=np.deg2rad(angle))
+    tform3 = SimilarityTransform(translation=translation)
+    tform = tform1 + tform2 + tform3
+
+    output_shape = None
+    if resize:
+        corners = np.array([[1, 1], [1, rows], [cols, rows], [cols, 1]])
+        corners = tform(corners - 1)
+        minc = corners[:, 0].min()
+        minr = corners[:, 1].min()
+        maxc = corners[:, 0].max()
+        maxr = corners[:, 1].max()
+        out_rows = maxr - minr + 1
+        out_cols = maxc - minc + 1
+        output_shape = np.ceil((out_rows, out_cols))
+
+        translation = ((cols - out_cols) / 2., (rows - out_rows) / 2.)
+        tform4 = SimilarityTransform(translation=translation)
+        tform = tform4 + tform
+
+    return warp(image, tform, output_shape=output_shape, order=order,
+                mode=mode, cval=cval)
+```",906ea3b73b8536dfde81d6cf74f68cdde404105b083d2c8965515ff60ccb68dd,"{""model"": ""gpt-6.1-terra"", ""messages"": [{""role"": ""user"", ""content"": ""You are a documentation generating model. Your job is to generate documentation\n\nUsing the Python code and requirements given, write Python docstrings that accurately describe the functions behavior\n\nInclude information that is necessary to preserve the requirements.\n\nDo not make any changes to the code and return only the generated docstring\n\n**Requirements**\n\n____________________\n\nR1: Rotates an input image counterclockwise by an angle expressed in degrees.\n\nR2: Uses the center of the image as the rotation origin by default.\n\nR3: Retains original output shape unless resize=True, in which case it calculates a fitting output shape.\n\nR4: Passes the requested interpolation order, boundary mode, and constant-fill value to the image warp operation.\n\n**Python Functions**\n\n____________________\n\n```python\ndef rotate(image, angle, resize=False, order=1, mode='constant', cval=0.):\n    \n\n    \n\n    rows, cols = image.shape[0], image.shape[1]\n\n    translation = np.array((cols, rows)) / 2. - 0.5\n    tform1 = SimilarityTransform(translation=-translation)\n    tform2 = SimilarityTransform(rotation=np.deg2rad(angle))\n    tform3 = SimilarityTransform(translation=translation)\n    tform = tform1 + tform2 + tform3\n\n    output_shape = None\n    if resize:\n        corners = np.array([[1, 1], [1, rows], [cols, rows], [cols, 1]])\n        corners = tform(corners - 1)\n        minc = corners[:, 0].min()\n        minr = corners[:, 1].min()\n        maxc = corners[:, 0].max()\n        maxr = corners[:, 1].max()\n        out_rows = maxr - minr + 1\n        out_cols = maxc - minc + 1\n        output_shape = np.ceil((out_rows, out_cols))\n\n        translation = ((cols - out_cols) / 2., (rows - out_rows) / 2.)\n        tform4 = SimilarityTransform(translation=translation)\n        tform = tform4 + tform\n\n    return warp(image, tform, output_shape=output_shape, order=order,\n                mode=mode, cval=cval)\n```""}], ""temperature"": 0.0, ""seed"": 5090, ""reasoning_effort"": ""none""}","""""""Rotate an image counterclockwise about its center.
+
+Parameters
+----------
+image : array-like
+    Input image; its first two dimensions are rows and columns.
+angle : float
+    Rotation angle in degrees.
+resize : bool, optional
+    If False, retain the original output shape. If True, calculate an
+    output shape that fits the rotated image.
+order : int, optional
+    Interpolation order passed to the warp operation.
+mode : str, optional
+    Boundary mode passed to the warp operation.
+cval : float, optional
+    Constant-fill value passed to the warp operation.
+
+Returns
+-------
+array
+    The rotated image returned by the warp operation.
+""""""","{
+  ""id"": ""chatcmpl-EqrDHWAYfHf9SHBLSFedH36ZLNHlI"",
+  ""object"": ""chat.completion"",
+  ""created"": 1796266315,
+  ""model"": ""gpt-6.1-terra"",
+  ""choices"": [
+    {
+      ""index"": 0,
+      ""message"": {
+        ""role"": ""assistant"",
+        ""content"": ""\""\""\""Rotate an image counterclockwise about its center.\n\nParameters\n----------\nimage : array-like\n    Input image; its first two dimensions are rows and columns.\nangle : float\n    Rotation angle in degrees.\nresize : bool, optional\n    If False, retain the original output shape. If True, calculate an\n    output shape that fits the rotated image.\norder : int, optional\n    Interpolation order passed to the warp operation.\nmode : str, optional\n    Boundary mode passed to the warp operation.\ncval : float, optional\n    Constant-fill value passed to the warp operation.\n\nReturns\n-------\narray\n    The rotated image returned by the warp operation.\n\""\""\"""",
+        ""refusal"": null,
+        ""annotations"": []
+      },
+      ""finish_reason"": ""stop""
+    }
+  ],
+  ""usage"": {
+    ""prompt_tokens"": 485,
+    ""completion_tokens"": 140,
+    ""total_tokens"": 625,
+    ""prompt_tokens_details"": {
+      ""cached_tokens"": 0,
+      ""cache_write_tokens"": 0,
+      ""audio_tokens"": 0
+    },
+    ""completion_tokens_details"": {
+      ""reasoning_tokens"": 0,
+      ""audio_tokens"": 0,
+      ""accepted_prediction_tokens"": 0,
+      ""rejected_prediction_tokens"": 0
+    }
+  },
+  ""service_tier"": ""default"",
+  ""system_fingerprint"": null
+}
+",485,0,140,0,stop,0.00118500,
+move,completed,gpt-6.1-terra,"R1: Moves a file or directory to the destination and returns the final destination path (except the same-file early-return branch).
+
+R2: When dst is an existing directory, places the source inside it and rejects an already-existing target path.
+
+R3: Attempts os.rename first and falls back to copy/remove operations on OSError.
+
+R4: When falling back, recreates symbolic links and recursively copies directory trees while preventing directory moves into themselves.","def move(src, dst):
+    
+
+    
+    real_dst = dst
+    if os.path.isdir(dst):
+        if _samefile(src, dst):
+            os.rename(src, dst)
+            return
+
+        real_dst = os.path.join(dst, _basename(src))
+        if os.path.exists(real_dst):
+            raise Error(""Destination path '%s' already exists"" % real_dst)
+    try:
+        os.rename(src, real_dst)
+    except OSError:
+        if os.path.islink(src):
+            linkto = os.readlink(src)
+            os.symlink(linkto, real_dst)
+            os.unlink(src)
+        elif os.path.isdir(src):
+            if _destinsrc(src, dst):
+                raise Error(""Cannot move a directory '%s' into itself '%s'."" % (src, dst))
+            copytree(src, real_dst, symlinks=True)
+            rmtree(src)
+        else:
+            copy2(src, real_dst)
+            os.unlink(src)
+    return real_dst","You are a documentation generating model. Your job is to generate documentation
+
+Using the Python code and requirements given, write Python docstrings that accurately describe the functions behavior
+
+Include information that is necessary to preserve the requirements.
+
+Do not make any changes to the code and return only the generated docstring
+
+**Requirements**
+
+____________________
+
+R1: Moves a file or directory to the destination and returns the final destination path (except the same-file early-return branch).
+
+R2: When dst is an existing directory, places the source inside it and rejects an already-existing target path.
+
+R3: Attempts os.rename first and falls back to copy/remove operations on OSError.
+
+R4: When falling back, recreates symbolic links and recursively copies directory trees while preventing directory moves into themselves.
+
+**Python Functions**
+
+____________________
+
+```python
+def move(src, dst):
+    
+
+    
+    real_dst = dst
+    if os.path.isdir(dst):
+        if _samefile(src, dst):
+            os.rename(src, dst)
+            return
+
+        real_dst = os.path.join(dst, _basename(src))
+        if os.path.exists(real_dst):
+            raise Error(""Destination path '%s' already exists"" % real_dst)
+    try:
+        os.rename(src, real_dst)
+    except OSError:
+        if os.path.islink(src):
+            linkto = os.readlink(src)
+            os.symlink(linkto, real_dst)
+            os.unlink(src)
+        elif os.path.isdir(src):
+            if _destinsrc(src, dst):
+                raise Error(""Cannot move a directory '%s' into itself '%s'."" % (src, dst))
+            copytree(src, real_dst, symlinks=True)
+            rmtree(src)
+        else:
+            copy2(src, real_dst)
+            os.unlink(src)
+    return real_dst
+```",43a0752df489ab1de45fe9a0125dcb4f13ef76e9dbc5ee489a7ae0556f4c6fbf,"{""model"": ""gpt-6.1-terra"", ""messages"": [{""role"": ""user"", ""content"": ""You are a documentation generating model. Your job is to generate documentation\n\nUsing the Python code and requirements given, write Python docstrings that accurately describe the functions behavior\n\nInclude information that is necessary to preserve the requirements.\n\nDo not make any changes to the code and return only the generated docstring\n\n**Requirements**\n\n____________________\n\nR1: Moves a file or directory to the destination and returns the final destination path (except the same-file early-return branch).\n\nR2: When dst is an existing directory, places the source inside it and rejects an already-existing target path.\n\nR3: Attempts os.rename first and falls back to copy/remove operations on OSError.\n\nR4: When falling back, recreates symbolic links and recursively copies directory trees while preventing directory moves into themselves.\n\n**Python Functions**\n\n____________________\n\n```python\ndef move(src, dst):\n    \n\n    \n    real_dst = dst\n    if os.path.isdir(dst):\n        if _samefile(src, dst):\n            os.rename(src, dst)\n            return\n\n        real_dst = os.path.join(dst, _basename(src))\n        if os.path.exists(real_dst):\n            raise Error(\""Destination path '%s' already exists\"" % real_dst)\n    try:\n        os.rename(src, real_dst)\n    except OSError:\n        if os.path.islink(src):\n            linkto = os.readlink(src)\n            os.symlink(linkto, real_dst)\n            os.unlink(src)\n        elif os.path.isdir(src):\n            if _destinsrc(src, dst):\n                raise Error(\""Cannot move a directory '%s' into itself '%s'.\"" % (src, dst))\n            copytree(src, real_dst, symlinks=True)\n            rmtree(src)\n        else:\n            copy2(src, real_dst)\n            os.unlink(src)\n    return real_dst\n```""}], ""temperature"": 0.0, ""seed"": 5090, ""reasoning_effort"": ""none""}","""""""Move a file or directory to dst and return its final destination path.
+
+If dst is an existing directory, move src inside it using its basename.
+Raise Error if that target path already exists. If src and dst refer to
+the same file in this branch, call os.rename and return None.
+
+Try os.rename first. If it raises OSError, recreate symbolic links and
+unlink the originals, recursively copy directories with symlinks preserved
+and remove the originals, or copy files with copy2 and unlink them.
+During directory fallback, raise Error if dst is inside src.
+""""""","{
+  ""id"": ""chatcmpl-EqrDKLiQ1QK4K2z46LokRe6umvIDh"",
+  ""object"": ""chat.completion"",
+  ""created"": 1796266318,
+  ""model"": ""gpt-6.1-terra"",
+  ""choices"": [
+    {
+      ""index"": 0,
+      ""message"": {
+        ""role"": ""assistant"",
+        ""content"": ""\""\""\""Move a file or directory to dst and return its final destination path.\n\nIf dst is an existing directory, move src inside it using its basename.\nRaise Error if that target path already exists. If src and dst refer to\nthe same file in this branch, call os.rename and return None.\n\nTry os.rename first. If it raises OSError, recreate symbolic links and\nunlink the originals, recursively copy directories with symlinks preserved\nand remove the originals, or copy files with copy2 and unlink them.\nDuring directory fallback, raise Error if dst is inside src.\n\""\""\"""",
+        ""refusal"": null,
+        ""annotations"": []
+      },
+      ""finish_reason"": ""stop""
+    }
+  ],
+  ""usage"": {
+    ""prompt_tokens"": 376,
+    ""completion_tokens"": 120,
+    ""total_tokens"": 496,
+    ""prompt_tokens_details"": {
+      ""cached_tokens"": 0,
+      ""cache_write_tokens"": 0,
+      ""audio_tokens"": 0
+    },
+    ""completion_tokens_details"": {
+      ""reasoning_tokens"": 0,
+      ""audio_tokens"": 0,
+      ""accepted_prediction_tokens"": 0,
+      ""rejected_prediction_tokens"": 0
+    }
+  },
+  ""service_tier"": ""default"",
+  ""system_fingerprint"": null
+}
+",376,0,120,0,stop,0.00097600,
+scheduler_run,completed,gpt-6.1-terra,"R1: Executes due events in queue order determined by scheduled time and priority.
+
+R2: In blocking mode, calls the delay function to wait for a future event and continues processing the queue.
+
+R3: In nonblocking mode, returns without waiting when the earliest event is in the future.
+
+R4: Propagates exceptions from event actions and leaves the scheduler state well-defined for another run.","def run(self, blocking=True):
+        
+
+        
+        with self._lock:
+            q = self._queue
+            delayfunc = self.delayfunc
+            timefunc = self.timefunc
+            pop = heapq.heappop
+            while q:
+                time, priority, action, argument, kwargs = checked_event = q[0]
+                now = timefunc()
+                if now < time:
+                    if not blocking:
+                        return
+                    delayfunc(time - now)
+                else:
+                    event = pop(q)
+                    if event is checked_event:
+                        action(*argument, **kwargs)
+                        delayfunc(0)
+                    else:
+                        heapq.heappush(q, event)","You are a documentation generating model. Your job is to generate documentation
+
+Using the Python code and requirements given, write Python docstrings that accurately describe the functions behavior
+
+Include information that is necessary to preserve the requirements.
+
+Do not make any changes to the code and return only the generated docstring
+
+**Requirements**
+
+____________________
+
+R1: Executes due events in queue order determined by scheduled time and priority.
+
+R2: In blocking mode, calls the delay function to wait for a future event and continues processing the queue.
+
+R3: In nonblocking mode, returns without waiting when the earliest event is in the future.
+
+R4: Propagates exceptions from event actions and leaves the scheduler state well-defined for another run.
+
+**Python Functions**
+
+____________________
+
+```python
+def run(self, blocking=True):
+        
+
+        
+        with self._lock:
+            q = self._queue
+            delayfunc = self.delayfunc
+            timefunc = self.timefunc
+            pop = heapq.heappop
+            while q:
+                time, priority, action, argument, kwargs = checked_event = q[0]
+                now = timefunc()
+                if now < time:
+                    if not blocking:
+                        return
+                    delayfunc(time - now)
+                else:
+                    event = pop(q)
+                    if event is checked_event:
+                        action(*argument, **kwargs)
+                        delayfunc(0)
+                    else:
+                        heapq.heappush(q, event)
+```",849ea1a09c71ed6c06ce6b029a3e8c7667cddd4b9cf3712acfec8cb4552c0796,"{""model"": ""gpt-6.1-terra"", ""messages"": [{""role"": ""user"", ""content"": ""You are a documentation generating model. Your job is to generate documentation\n\nUsing the Python code and requirements given, write Python docstrings that accurately describe the functions behavior\n\nInclude information that is necessary to preserve the requirements.\n\nDo not make any changes to the code and return only the generated docstring\n\n**Requirements**\n\n____________________\n\nR1: Executes due events in queue order determined by scheduled time and priority.\n\nR2: In blocking mode, calls the delay function to wait for a future event and continues processing the queue.\n\nR3: In nonblocking mode, returns without waiting when the earliest event is in the future.\n\nR4: Propagates exceptions from event actions and leaves the scheduler state well-defined for another run.\n\n**Python Functions**\n\n____________________\n\n```python\ndef run(self, blocking=True):\n        \n\n        \n        with self._lock:\n            q = self._queue\n            delayfunc = self.delayfunc\n            timefunc = self.timefunc\n            pop = heapq.heappop\n            while q:\n                time, priority, action, argument, kwargs = checked_event = q[0]\n                now = timefunc()\n                if now < time:\n                    if not blocking:\n                        return\n                    delayfunc(time - now)\n                else:\n                    event = pop(q)\n                    if event is checked_event:\n                        action(*argument, **kwargs)\n                        delayfunc(0)\n                    else:\n                        heapq.heappush(q, event)\n```""}], ""temperature"": 0.0, ""seed"": 5090, ""reasoning_effort"": ""none""}","""""""Execute scheduled events until the queue is empty or execution cannot proceed.
+
+Events are processed in queue order by scheduled time and priority. In
+blocking mode, wait for future events using the delay function and continue
+processing. In nonblocking mode, return without waiting when the earliest
+event is in the future.
+
+Exceptions from event actions propagate. The event is removed before its
+action is called, leaving the remaining queue available for another run.
+
+Args:
+    blocking: Whether to wait for future events. Defaults to True.
+""""""","{
+  ""id"": ""chatcmpl-EqrDNlxqoDw5smwVrLoelp0pi1M0t"",
+  ""object"": ""chat.completion"",
+  ""created"": 1796266321,
+  ""model"": ""gpt-6.1-terra"",
+  ""choices"": [
+    {
+      ""index"": 0,
+      ""message"": {
+        ""role"": ""assistant"",
+        ""content"": ""\""\""\""Execute scheduled events until the queue is empty or execution cannot proceed.\n\nEvents are processed in queue order by scheduled time and priority. In\nblocking mode, wait for future events using the delay function and continue\nprocessing. In nonblocking mode, return without waiting when the earliest\nevent is in the future.\n\nExceptions from event actions propagate. The event is removed before its\naction is called, leaving the remaining queue available for another run.\n\nArgs:\n    blocking: Whether to wait for future events. Defaults to True.\n\""\""\"""",
+        ""refusal"": null,
+        ""annotations"": []
+      },
+      ""finish_reason"": ""stop""
+    }
+  ],
+  ""usage"": {
+    ""prompt_tokens"": 301,
+    ""completion_tokens"": 108,
+    ""total_tokens"": 409,
+    ""prompt_tokens_details"": {
+      ""cached_tokens"": 0,
+      ""cache_write_tokens"": 0,
+      ""audio_tokens"": 0
+    },
+    ""completion_tokens_details"": {
+      ""reasoning_tokens"": 0,
+      ""audio_tokens"": 0,
+      ""accepted_prediction_tokens"": 0,
+      ""rejected_prediction_tokens"": 0
+    }
+  },
+  ""service_tier"": ""default"",
+  ""system_fingerprint"": null
+}
+",301,0,108,0,stop,0.00084100,
