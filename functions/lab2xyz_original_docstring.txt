@@ -1,0 +1,26 @@
+CIE-LAB to XYZcolor space conversion.
+
+    Parameters
+    ----------
+    lab : array_like
+        The image in lab format, in a 3-D array of shape ``(.., .., 3)``.
+
+    Returns
+    -------
+    out : ndarray
+        The image in XYZ format, in a 3-D array of shape ``(.., .., 3)``.
+
+    Raises
+    ------
+    ValueError
+        If `lab` is not a 3-D array of shape ``(.., .., 3)``.
+
+    Notes
+    -----
+    Observer = 2A, Illuminant = D65
+    CIE XYZ tristimulus values x_ref = 95.047, y_ref = 100., z_ref = 108.883
+
+    References
+    ----------
+    .. [1] http://www.easyrgb.com/index.php?X=MATH&H=07#text7
+    .. [2] http://en.wikipedia.org/wiki/Lab_color_space

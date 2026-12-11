@@ -1,0 +1,33 @@
+Provide the information related to model/dataset.
+
+    Parameters
+    ----------
+    name : str, optional
+        Name of model/dataset.  If not set - shows all available data.
+    show_only_latest : bool, optional
+        If storage contains different versions for one data/model, this flag allow to hide outdated versions.
+        Affects only if `name` is None.
+
+    Returns
+    -------
+    dict
+        Detailed information about one or all models/datasets.
+        If name is specified, return full information about concrete dataset/model,
+        otherwise, return information about all available datasets/models.
+
+    Raises
+    ------
+    Exception
+        If name that has been passed is incorrect.
+
+    Examples
+    --------
+    >>> import gensim.downloader as api
+    >>> api.info("text8")  # retrieve information about text8 dataset
+    {u'checksum': u'68799af40b6bda07dfa47a32612e5364',
+     u'description': u'Cleaned small sample from wikipedia',
+     u'file_name': u'text8.gz',
+     u'parts': 1,
+     u'source': u'http://mattmahoney.net/dc/text8.zip'}
+    >>>
+    >>> api.info()  # retrieve information about all available datasets and models
