@@ -1,0 +1,41 @@
+function,requirement_id,original_requirement,evidence_source,test_status
+Django — patch_vary_headers,R1,Adds each requested new header name to the response Vary header.,both,Not validated
+Django — patch_vary_headers,R2,Keeps existing Vary header entries rather than replacing them.,both,Not validated
+Django — patch_vary_headers,R3,"Avoids adding a duplicate when a header name already exists, ignoring case.",code,Not validated
+Django — patch_vary_headers,R4,Keeps pre-existing header names in their original order.,code,Not validated
+Faceswap — count_frames,R1,Requires filename to be a string and rejects other types via an assertion.,code,Not validated
+Faceswap — count_frames,R2,Uses FFmpeg to examine the first video stream and count frames.,both,Not validated
+Faceswap — count_frames,R3,Returns an integer representing the frame count found in FFmpeg output.,both,Not validated
+Faceswap — count_frames,R4,Updates a progress bar as timestamp information arrives and closes it if initialized.,both,Not validated
+Django — iri_to_uri,R1,Returns None unchanged for a None input.,code,Not validated
+Django — iri_to_uri,R2,Accepts Unicode text or UTF-8 bytes and prepares bytes for URI encoding.,both,Not validated
+Django — iri_to_uri,R3,Percent-encodes characters that are not safe for URI use.,both,Not validated
+Django — iri_to_uri,R4,"Preserves the specified safe characters, including /, #, and %, without re-encoding them.",code,Not validated
+CPython — urlencode,R1,Accepts mappings or sequences of key/value pairs and produces a query string.,both,Not validated
+CPython — urlencode,R2,Preserves pair order when input is a sequence of two-element tuples.,both,Not validated
+CPython — urlencode,R3,Emits one key/value pair per sequence element when doseq=True.,both,Not validated
+CPython — urlencode,R4,"Accepts byte or string components and forwards safe, encoding, and errors to quoting operations as appropriate.",both,Not validated
+scikit-image — lab2xyz,R1,Converts CIE Lab image channels to CIE XYZ channels.,both,Not validated
+scikit-image — lab2xyz,R2,"Requires a three-channel, three-dimensional input image; invalid shapes are rejected by the preparation helper.",docstring + helper dependency,Not validated
+scikit-image — lab2xyz,R3,Produces an XYZ image retaining the input spatial dimensions.,both,Not validated
+scikit-image — lab2xyz,R4,Uses the D65 illuminant and 2-degree observer reference-white scaling by default.,both,Not validated
+pydub — AudioSegment.overlay,R1,Overlays the supplied AudioSegment starting at the requested position.,both,Not validated
+pydub — AudioSegment.overlay,R2,Keeps the base audio before the overlay position unchanged.,code,Not validated
+pydub — AudioSegment.overlay,R3,Supports one overlay by default and repeated overlays via loop or times.,both,Not validated
+pydub — AudioSegment.overlay,R4,"With times=0, performs no overlay and returns a separate segment rather than mutating the original.",both,Not validated
+Gensim — info,R1,"With no name, returns information about available corpora and models.",both,Not validated
+Gensim — info,R2,"With a valid name, returns detailed information about that corpus or model.",both,Not validated
+Gensim — info,R3,Raises ValueError when a specified name is not found.,code,Not validated
+Gensim — info,R4,By default filters out entries with latest=False; setting show_only_latest=False includes them.,both,Not validated
+scikit-image — rotate,R1,Rotates an input image counterclockwise by an angle expressed in degrees.,both,Not validated
+scikit-image — rotate,R2,Uses the center of the image as the rotation origin by default.,both,Not validated
+scikit-image — rotate,R3,"Retains original output shape unless resize=True, in which case it calculates a fitting output shape.",both,Not validated
+scikit-image — rotate,R4,"Passes the requested interpolation order, boundary mode, and constant-fill value to the image warp operation.",both,Not validated
+CPython — move,R1,Moves a file or directory to the destination and returns the final destination path (except the same-file early-return branch).,code; note exception,Not validated
+CPython — move,R2,"When dst is an existing directory, places the source inside it and rejects an already-existing target path.",both,Not validated
+CPython — move,R3,Attempts os.rename first and falls back to copy/remove operations on OSError.,both,Not validated
+CPython — move,R4,"When falling back, recreates symbolic links and recursively copies directory trees while preventing directory moves into themselves.",both,Not validated
+CPython — scheduler.run,R1,Executes due events in queue order determined by scheduled time and priority.,code,Not validated
+CPython — scheduler.run,R2,"In blocking mode, calls the delay function to wait for a future event and continues processing the queue.",both,Not validated
+CPython — scheduler.run,R3,"In nonblocking mode, returns without waiting when the earliest event is in the future.",both,Not validated
+CPython — scheduler.run,R4,Propagates exceptions from event actions and leaves the scheduler state well-defined for another run.,both,Not validated

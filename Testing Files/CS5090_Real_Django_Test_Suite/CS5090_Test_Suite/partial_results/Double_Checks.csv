@@ -1,0 +1,331 @@
+﻿check,expected,observed,result
+Same candidate IDs in both passes,True,True,PASS
+Identical named primary test keys,True,True,PASS
+Identical individual primary outcomes,752,752,PASS
+Validation_Results.csv same keys,True,True,PASS
+Validation_Results.csv identical outcomes,57,57,PASS
+Audio_Integration_Results.csv same keys,True,True,PASS
+Audio_Integration_Results.csv identical outcomes,132,132,PASS
+"historical_original:patch_vary_headers repeat, raw source and independent scoring",True,True,PASS
+"human_modified:patch_vary_headers repeat, raw source and independent scoring",True,True,PASS
+"historical_original:count_frames repeat, raw source and independent scoring",True,True,PASS
+"human_modified:count_frames repeat, raw source and independent scoring",True,True,PASS
+"historical_original:urlencode repeat, raw source and independent scoring",True,True,PASS
+"human_modified:urlencode repeat, raw source and independent scoring",True,True,PASS
+"historical_original:lab2xyz repeat, raw source and independent scoring",True,True,PASS
+"human_modified:lab2xyz repeat, raw source and independent scoring",True,True,PASS
+"historical_original:overlay repeat, raw source and independent scoring",True,True,PASS
+"human_modified:overlay repeat, raw source and independent scoring",True,True,PASS
+"historical_original:info repeat, raw source and independent scoring",True,True,PASS
+"human_modified:info repeat, raw source and independent scoring",True,True,PASS
+"historical_original:rotate repeat, raw source and independent scoring",True,True,PASS
+"human_modified:rotate repeat, raw source and independent scoring",True,True,PASS
+"historical_original:move repeat, raw source and independent scoring",True,True,PASS
+"human_modified:move repeat, raw source and independent scoring",True,True,PASS
+"historical_original:run repeat, raw source and independent scoring",True,True,PASS
+"human_modified:run repeat, raw source and independent scoring",True,True,PASS
+"gpt-6.1-terra:count_frames:ChatGPT repeat, raw source and independent scoring",True,True,PASS
+"gpt-6.1-terra:count_frames:Human repeat, raw source and independent scoring",True,True,PASS
+"gpt-6.1-terra:count_frames:N/A repeat, raw source and independent scoring",True,True,PASS
+"gpt-6.1-terra:count_frames:Qwen repeat, raw source and independent scoring",True,True,PASS
+"gpt-6.1-terra:info:ChatGPT repeat, raw source and independent scoring",True,True,PASS
+"gpt-6.1-terra:info:Human repeat, raw source and independent scoring",True,True,PASS
+"gpt-6.1-terra:info:N/A repeat, raw source and independent scoring",True,True,PASS
+"gpt-6.1-terra:info:Qwen repeat, raw source and independent scoring",True,True,PASS
+"gpt-6.1-terra:lab2xyz:ChatGPT repeat, raw source and independent scoring",True,True,PASS
+"gpt-6.1-terra:lab2xyz:Human repeat, raw source and independent scoring",True,True,PASS
+"gpt-6.1-terra:lab2xyz:N/A repeat, raw source and independent scoring",True,True,PASS
+"gpt-6.1-terra:lab2xyz:Qwen repeat, raw source and independent scoring",True,True,PASS
+"gpt-6.1-terra:move:ChatGPT repeat, raw source and independent scoring",True,True,PASS
+"gpt-6.1-terra:move:Human repeat, raw source and independent scoring",True,True,PASS
+"gpt-6.1-terra:move:N/A repeat, raw source and independent scoring",True,True,PASS
+"gpt-6.1-terra:move:Qwen repeat, raw source and independent scoring",True,True,PASS
+"gpt-6.1-terra:overlay:Human repeat, raw source and independent scoring",True,True,PASS
+"gpt-6.1-terra:overlay:N/A repeat, raw source and independent scoring",True,True,PASS
+"gpt-6.1-terra:patch_vary_headers:ChatGPT repeat, raw source and independent scoring",True,True,PASS
+"gpt-6.1-terra:patch_vary_headers:Human repeat, raw source and independent scoring",True,True,PASS
+"gpt-6.1-terra:patch_vary_headers:N/A repeat, raw source and independent scoring",True,True,PASS
+"gpt-6.1-terra:patch_vary_headers:Qwen repeat, raw source and independent scoring",True,True,PASS
+"gpt-6.1-terra:rotate:ChatGPT repeat, raw source and independent scoring",True,True,PASS
+"gpt-6.1-terra:rotate:Human repeat, raw source and independent scoring",True,True,PASS
+"gpt-6.1-terra:rotate:N/A repeat, raw source and independent scoring",True,True,PASS
+"gpt-6.1-terra:rotate:Qwen repeat, raw source and independent scoring",True,True,PASS
+"gpt-6.1-terra:run:ChatGPT repeat, raw source and independent scoring",True,True,PASS
+"gpt-6.1-terra:run:Human repeat, raw source and independent scoring",True,True,PASS
+"gpt-6.1-terra:run:N/A repeat, raw source and independent scoring",True,True,PASS
+"gpt-6.1-terra:run:Qwen repeat, raw source and independent scoring",True,True,PASS
+"gpt-6.1-terra:urlencode:ChatGPT repeat, raw source and independent scoring",True,True,PASS
+"gpt-6.1-terra:urlencode:Human repeat, raw source and independent scoring",True,True,PASS
+"gpt-6.1-terra:urlencode:N/A repeat, raw source and independent scoring",True,True,PASS
+"gpt-6.1-terra:urlencode:Qwen repeat, raw source and independent scoring",True,True,PASS
+"gpt-6.1-terra:count_frames:Gemini repeat, raw source and independent scoring",True,True,PASS
+"gpt-6.1-terra:info:Gemini repeat, raw source and independent scoring",True,True,PASS
+"gpt-6.1-terra:lab2xyz:Gemini repeat, raw source and independent scoring",True,True,PASS
+"gpt-6.1-terra:move:Gemini repeat, raw source and independent scoring",True,True,PASS
+"gpt-6.1-terra:patch_vary_headers:Gemini repeat, raw source and independent scoring",True,True,PASS
+"gpt-6.1-terra:rotate:Gemini repeat, raw source and independent scoring",True,True,PASS
+"gpt-6.1-terra:urlencode:Gemini repeat, raw source and independent scoring",True,True,PASS
+"gpt-6.1-terra:overlay:Gemini repeat, raw source and independent scoring",True,True,PASS
+"gpt-6.1-terra:run:Gemini repeat, raw source and independent scoring",True,True,PASS
+"gemini-3.5-flash-lite:count_frames:ChatGPT repeat, raw source and independent scoring",True,True,PASS
+"gemini-3.5-flash-lite:count_frames:Human repeat, raw source and independent scoring",True,True,PASS
+"gemini-3.5-flash-lite:count_frames:N/A repeat, raw source and independent scoring",True,True,PASS
+"gemini-3.5-flash-lite:count_frames:Qwen repeat, raw source and independent scoring",True,True,PASS
+"gemini-3.5-flash-lite:info:ChatGPT repeat, raw source and independent scoring",True,True,PASS
+"gemini-3.5-flash-lite:info:Human repeat, raw source and independent scoring",True,True,PASS
+"gemini-3.5-flash-lite:info:N/A repeat, raw source and independent scoring",True,True,PASS
+"gemini-3.5-flash-lite:info:Qwen repeat, raw source and independent scoring",True,True,PASS
+"gemini-3.5-flash-lite:lab2xyz:ChatGPT repeat, raw source and independent scoring",True,True,PASS
+"gemini-3.5-flash-lite:lab2xyz:Human repeat, raw source and independent scoring",True,True,PASS
+"gemini-3.5-flash-lite:lab2xyz:N/A repeat, raw source and independent scoring",True,True,PASS
+"gemini-3.5-flash-lite:lab2xyz:Qwen repeat, raw source and independent scoring",True,True,PASS
+"gemini-3.5-flash-lite:move:ChatGPT repeat, raw source and independent scoring",True,True,PASS
+"gemini-3.5-flash-lite:move:Human repeat, raw source and independent scoring",True,True,PASS
+"gemini-3.5-flash-lite:move:N/A repeat, raw source and independent scoring",True,True,PASS
+"gemini-3.5-flash-lite:move:Qwen repeat, raw source and independent scoring",True,True,PASS
+"gemini-3.5-flash-lite:overlay:Human repeat, raw source and independent scoring",True,True,PASS
+"gemini-3.5-flash-lite:overlay:N/A repeat, raw source and independent scoring",True,True,PASS
+"gemini-3.5-flash-lite:patch_vary_headers:ChatGPT repeat, raw source and independent scoring",True,True,PASS
+"gemini-3.5-flash-lite:patch_vary_headers:Human repeat, raw source and independent scoring",True,True,PASS
+"gemini-3.5-flash-lite:patch_vary_headers:N/A repeat, raw source and independent scoring",True,True,PASS
+"gemini-3.5-flash-lite:patch_vary_headers:Qwen repeat, raw source and independent scoring",True,True,PASS
+"gemini-3.5-flash-lite:rotate:ChatGPT repeat, raw source and independent scoring",True,True,PASS
+"gemini-3.5-flash-lite:rotate:Human repeat, raw source and independent scoring",True,True,PASS
+"gemini-3.5-flash-lite:rotate:N/A repeat, raw source and independent scoring",True,True,PASS
+"gemini-3.5-flash-lite:rotate:Qwen repeat, raw source and independent scoring",True,True,PASS
+"gemini-3.5-flash-lite:run:ChatGPT repeat, raw source and independent scoring",True,True,PASS
+"gemini-3.5-flash-lite:run:Human repeat, raw source and independent scoring",True,True,PASS
+"gemini-3.5-flash-lite:run:N/A repeat, raw source and independent scoring",True,True,PASS
+"gemini-3.5-flash-lite:run:Qwen repeat, raw source and independent scoring",True,True,PASS
+"gemini-3.5-flash-lite:urlencode:ChatGPT repeat, raw source and independent scoring",True,True,PASS
+"gemini-3.5-flash-lite:urlencode:Human repeat, raw source and independent scoring",True,True,PASS
+"gemini-3.5-flash-lite:urlencode:N/A repeat, raw source and independent scoring",True,True,PASS
+"gemini-3.5-flash-lite:urlencode:Qwen repeat, raw source and independent scoring",True,True,PASS
+"gemini-3.5-flash-lite:count_frames:Gemini repeat, raw source and independent scoring",True,True,PASS
+"gemini-3.5-flash-lite:info:Gemini repeat, raw source and independent scoring",True,True,PASS
+"gemini-3.5-flash-lite:lab2xyz:Gemini repeat, raw source and independent scoring",True,True,PASS
+"gemini-3.5-flash-lite:move:Gemini repeat, raw source and independent scoring",True,True,PASS
+"gemini-3.5-flash-lite:patch_vary_headers:Gemini repeat, raw source and independent scoring",True,True,PASS
+"gemini-3.5-flash-lite:rotate:Gemini repeat, raw source and independent scoring",True,True,PASS
+"gemini-3.5-flash-lite:urlencode:Gemini repeat, raw source and independent scoring",True,True,PASS
+"gemini-3.5-flash-lite:overlay:Gemini repeat, raw source and independent scoring",True,True,PASS
+"gemini-3.5-flash-lite:run:Gemini repeat, raw source and independent scoring",True,True,PASS
+"qwen2.5-coder:7b:count_frames:ChatGPT repeat, raw source and independent scoring",True,True,PASS
+"qwen2.5-coder:7b:count_frames:Human repeat, raw source and independent scoring",True,True,PASS
+"qwen2.5-coder:7b:count_frames:N/A repeat, raw source and independent scoring",True,True,PASS
+"qwen2.5-coder:7b:count_frames:Qwen repeat, raw source and independent scoring",True,True,PASS
+"qwen2.5-coder:7b:info:ChatGPT repeat, raw source and independent scoring",True,True,PASS
+"qwen2.5-coder:7b:info:Human repeat, raw source and independent scoring",True,True,PASS
+"qwen2.5-coder:7b:info:N/A repeat, raw source and independent scoring",True,True,PASS
+"qwen2.5-coder:7b:info:Qwen repeat, raw source and independent scoring",True,True,PASS
+"qwen2.5-coder:7b:lab2xyz:ChatGPT repeat, raw source and independent scoring",True,True,PASS
+"qwen2.5-coder:7b:lab2xyz:Human repeat, raw source and independent scoring",True,True,PASS
+"qwen2.5-coder:7b:lab2xyz:N/A repeat, raw source and independent scoring",True,True,PASS
+"qwen2.5-coder:7b:lab2xyz:Qwen repeat, raw source and independent scoring",True,True,PASS
+"qwen2.5-coder:7b:move:ChatGPT repeat, raw source and independent scoring",True,True,PASS
+"qwen2.5-coder:7b:move:Human repeat, raw source and independent scoring",True,True,PASS
+"qwen2.5-coder:7b:move:N/A repeat, raw source and independent scoring",True,True,PASS
+"qwen2.5-coder:7b:move:Qwen repeat, raw source and independent scoring",True,True,PASS
+"qwen2.5-coder:7b:overlay:Human repeat, raw source and independent scoring",True,True,PASS
+"qwen2.5-coder:7b:overlay:N/A repeat, raw source and independent scoring",True,True,PASS
+"qwen2.5-coder:7b:patch_vary_headers:ChatGPT repeat, raw source and independent scoring",True,True,PASS
+"qwen2.5-coder:7b:patch_vary_headers:Human repeat, raw source and independent scoring",True,True,PASS
+"qwen2.5-coder:7b:patch_vary_headers:N/A repeat, raw source and independent scoring",True,True,PASS
+"qwen2.5-coder:7b:patch_vary_headers:Qwen repeat, raw source and independent scoring",True,True,PASS
+"qwen2.5-coder:7b:rotate:ChatGPT repeat, raw source and independent scoring",True,True,PASS
+"qwen2.5-coder:7b:rotate:Human repeat, raw source and independent scoring",True,True,PASS
+"qwen2.5-coder:7b:rotate:N/A repeat, raw source and independent scoring",True,True,PASS
+"qwen2.5-coder:7b:rotate:Qwen repeat, raw source and independent scoring",True,True,PASS
+"qwen2.5-coder:7b:run:ChatGPT repeat, raw source and independent scoring",True,True,PASS
+"qwen2.5-coder:7b:run:Human repeat, raw source and independent scoring",True,True,PASS
+"qwen2.5-coder:7b:run:N/A repeat, raw source and independent scoring",True,True,PASS
+"qwen2.5-coder:7b:run:Qwen repeat, raw source and independent scoring",True,True,PASS
+"qwen2.5-coder:7b:urlencode:ChatGPT repeat, raw source and independent scoring",True,True,PASS
+"qwen2.5-coder:7b:urlencode:Human repeat, raw source and independent scoring",True,True,PASS
+"qwen2.5-coder:7b:urlencode:N/A repeat, raw source and independent scoring",True,True,PASS
+"qwen2.5-coder:7b:urlencode:Qwen repeat, raw source and independent scoring",True,True,PASS
+"qwen2.5-coder:7b:count_frames:Gemini repeat, raw source and independent scoring",True,True,PASS
+"qwen2.5-coder:7b:info:Gemini repeat, raw source and independent scoring",True,True,PASS
+"qwen2.5-coder:7b:lab2xyz:Gemini repeat, raw source and independent scoring",True,True,PASS
+"qwen2.5-coder:7b:move:Gemini repeat, raw source and independent scoring",True,True,PASS
+"qwen2.5-coder:7b:patch_vary_headers:Gemini repeat, raw source and independent scoring",True,True,PASS
+"qwen2.5-coder:7b:rotate:Gemini repeat, raw source and independent scoring",True,True,PASS
+"qwen2.5-coder:7b:urlencode:Gemini repeat, raw source and independent scoring",True,True,PASS
+"qwen2.5-coder:7b:overlay:Gemini repeat, raw source and independent scoring",True,True,PASS
+"qwen2.5-coder:7b:run:Gemini repeat, raw source and independent scoring",True,True,PASS
+patch_vary_headers R1 requirement text and test mapping,True,True,PASS
+patch_vary_headers R2 requirement text and test mapping,True,True,PASS
+patch_vary_headers R3 requirement text and test mapping,True,True,PASS
+patch_vary_headers R4 requirement text and test mapping,True,True,PASS
+count_frames R1 requirement text and test mapping,True,True,PASS
+count_frames R2 requirement text and test mapping,True,True,PASS
+count_frames R3 requirement text and test mapping,True,True,PASS
+count_frames R4 requirement text and test mapping,True,True,PASS
+iri_to_uri R1 requirement text and test mapping,True,True,PASS
+iri_to_uri R2 requirement text and test mapping,True,True,PASS
+iri_to_uri R3 requirement text and test mapping,True,True,PASS
+iri_to_uri R4 requirement text and test mapping,True,True,PASS
+urlencode R1 requirement text and test mapping,True,True,PASS
+urlencode R2 requirement text and test mapping,True,True,PASS
+urlencode R3 requirement text and test mapping,True,True,PASS
+urlencode R4 requirement text and test mapping,True,True,PASS
+lab2xyz R1 requirement text and test mapping,True,True,PASS
+lab2xyz R2 requirement text and test mapping,True,True,PASS
+lab2xyz R3 requirement text and test mapping,True,True,PASS
+lab2xyz R4 requirement text and test mapping,True,True,PASS
+overlay R1 requirement text and test mapping,True,True,PASS
+overlay R2 requirement text and test mapping,True,True,PASS
+overlay R3 requirement text and test mapping,True,True,PASS
+overlay R4 requirement text and test mapping,True,True,PASS
+info R1 requirement text and test mapping,True,True,PASS
+info R2 requirement text and test mapping,True,True,PASS
+info R3 requirement text and test mapping,True,True,PASS
+info R4 requirement text and test mapping,True,True,PASS
+rotate R1 requirement text and test mapping,True,True,PASS
+rotate R2 requirement text and test mapping,True,True,PASS
+rotate R3 requirement text and test mapping,True,True,PASS
+rotate R4 requirement text and test mapping,True,True,PASS
+move R1 requirement text and test mapping,True,True,PASS
+move R2 requirement text and test mapping,True,True,PASS
+move R3 requirement text and test mapping,True,True,PASS
+move R4 requirement text and test mapping,True,True,PASS
+run R1 requirement text and test mapping,True,True,PASS
+run R2 requirement text and test mapping,True,True,PASS
+run R3 requirement text and test mapping,True,True,PASS
+run R4 requirement text and test mapping,True,True,PASS
+Requirement specification coverage,40,40,PASS
+Executed function coverage,"['count_frames', 'info', 'lab2xyz', 'move', 'overlay', 'patch_vary_headers', 'rotate', 'run', 'urlencode']","['count_frames', 'info', 'lab2xyz', 'move', 'overlay', 'patch_vary_headers', 'rotate', 'run', 'urlencode']",PASS
+gpt-6.1-terra:count_frames:ChatGPT included in primary results,True,True,PASS
+gpt-6.1-terra:count_frames:Human included in primary results,True,True,PASS
+gpt-6.1-terra:count_frames:N/A included in primary results,True,True,PASS
+gpt-6.1-terra:count_frames:Qwen included in primary results,True,True,PASS
+gpt-6.1-terra:info:ChatGPT included in primary results,True,True,PASS
+gpt-6.1-terra:info:Human included in primary results,True,True,PASS
+gpt-6.1-terra:info:N/A included in primary results,True,True,PASS
+gpt-6.1-terra:info:Qwen included in primary results,True,True,PASS
+gpt-6.1-terra:lab2xyz:ChatGPT included in primary results,True,True,PASS
+gpt-6.1-terra:lab2xyz:Human included in primary results,True,True,PASS
+gpt-6.1-terra:lab2xyz:N/A included in primary results,True,True,PASS
+gpt-6.1-terra:lab2xyz:Qwen included in primary results,True,True,PASS
+gpt-6.1-terra:move:ChatGPT included in primary results,True,True,PASS
+gpt-6.1-terra:move:Human included in primary results,True,True,PASS
+gpt-6.1-terra:move:N/A included in primary results,True,True,PASS
+gpt-6.1-terra:move:Qwen included in primary results,True,True,PASS
+gpt-6.1-terra:overlay:Human included in primary results,True,True,PASS
+gpt-6.1-terra:overlay:N/A included in primary results,True,True,PASS
+gpt-6.1-terra:patch_vary_headers:ChatGPT included in primary results,True,True,PASS
+gpt-6.1-terra:patch_vary_headers:Human included in primary results,True,True,PASS
+gpt-6.1-terra:patch_vary_headers:N/A included in primary results,True,True,PASS
+gpt-6.1-terra:patch_vary_headers:Qwen included in primary results,True,True,PASS
+gpt-6.1-terra:rotate:ChatGPT included in primary results,True,True,PASS
+gpt-6.1-terra:rotate:Human included in primary results,True,True,PASS
+gpt-6.1-terra:rotate:N/A included in primary results,True,True,PASS
+gpt-6.1-terra:rotate:Qwen included in primary results,True,True,PASS
+gpt-6.1-terra:run:ChatGPT included in primary results,True,True,PASS
+gpt-6.1-terra:run:Human included in primary results,True,True,PASS
+gpt-6.1-terra:run:N/A included in primary results,True,True,PASS
+gpt-6.1-terra:run:Qwen included in primary results,True,True,PASS
+gpt-6.1-terra:urlencode:ChatGPT included in primary results,True,True,PASS
+gpt-6.1-terra:urlencode:Human included in primary results,True,True,PASS
+gpt-6.1-terra:urlencode:N/A included in primary results,True,True,PASS
+gpt-6.1-terra:urlencode:Qwen included in primary results,True,True,PASS
+gpt-6.1-terra:count_frames:Gemini included in primary results,True,True,PASS
+gpt-6.1-terra:info:Gemini included in primary results,True,True,PASS
+gpt-6.1-terra:lab2xyz:Gemini included in primary results,True,True,PASS
+gpt-6.1-terra:move:Gemini included in primary results,True,True,PASS
+gpt-6.1-terra:patch_vary_headers:Gemini included in primary results,True,True,PASS
+gpt-6.1-terra:rotate:Gemini included in primary results,True,True,PASS
+gpt-6.1-terra:urlencode:Gemini included in primary results,True,True,PASS
+gpt-6.1-terra:overlay:Gemini included in primary results,True,True,PASS
+gpt-6.1-terra:run:Gemini included in primary results,True,True,PASS
+gemini-3.5-flash-lite:count_frames:ChatGPT included in primary results,True,True,PASS
+gemini-3.5-flash-lite:count_frames:Human included in primary results,True,True,PASS
+gemini-3.5-flash-lite:count_frames:N/A included in primary results,True,True,PASS
+gemini-3.5-flash-lite:count_frames:Qwen included in primary results,True,True,PASS
+gemini-3.5-flash-lite:info:ChatGPT included in primary results,True,True,PASS
+gemini-3.5-flash-lite:info:Human included in primary results,True,True,PASS
+gemini-3.5-flash-lite:info:N/A included in primary results,True,True,PASS
+gemini-3.5-flash-lite:info:Qwen included in primary results,True,True,PASS
+gemini-3.5-flash-lite:lab2xyz:ChatGPT included in primary results,True,True,PASS
+gemini-3.5-flash-lite:lab2xyz:Human included in primary results,True,True,PASS
+gemini-3.5-flash-lite:lab2xyz:N/A included in primary results,True,True,PASS
+gemini-3.5-flash-lite:lab2xyz:Qwen included in primary results,True,True,PASS
+gemini-3.5-flash-lite:move:ChatGPT included in primary results,True,True,PASS
+gemini-3.5-flash-lite:move:Human included in primary results,True,True,PASS
+gemini-3.5-flash-lite:move:N/A included in primary results,True,True,PASS
+gemini-3.5-flash-lite:move:Qwen included in primary results,True,True,PASS
+gemini-3.5-flash-lite:overlay:Human included in primary results,True,True,PASS
+gemini-3.5-flash-lite:overlay:N/A included in primary results,True,True,PASS
+gemini-3.5-flash-lite:patch_vary_headers:ChatGPT included in primary results,True,True,PASS
+gemini-3.5-flash-lite:patch_vary_headers:Human included in primary results,True,True,PASS
+gemini-3.5-flash-lite:patch_vary_headers:N/A included in primary results,True,True,PASS
+gemini-3.5-flash-lite:patch_vary_headers:Qwen included in primary results,True,True,PASS
+gemini-3.5-flash-lite:rotate:ChatGPT included in primary results,True,True,PASS
+gemini-3.5-flash-lite:rotate:Human included in primary results,True,True,PASS
+gemini-3.5-flash-lite:rotate:N/A included in primary results,True,True,PASS
+gemini-3.5-flash-lite:rotate:Qwen included in primary results,True,True,PASS
+gemini-3.5-flash-lite:run:ChatGPT included in primary results,True,True,PASS
+gemini-3.5-flash-lite:run:Human included in primary results,True,True,PASS
+gemini-3.5-flash-lite:run:N/A included in primary results,True,True,PASS
+gemini-3.5-flash-lite:run:Qwen included in primary results,True,True,PASS
+gemini-3.5-flash-lite:urlencode:ChatGPT included in primary results,True,True,PASS
+gemini-3.5-flash-lite:urlencode:Human included in primary results,True,True,PASS
+gemini-3.5-flash-lite:urlencode:N/A included in primary results,True,True,PASS
+gemini-3.5-flash-lite:urlencode:Qwen included in primary results,True,True,PASS
+gemini-3.5-flash-lite:count_frames:Gemini included in primary results,True,True,PASS
+gemini-3.5-flash-lite:info:Gemini included in primary results,True,True,PASS
+gemini-3.5-flash-lite:lab2xyz:Gemini included in primary results,True,True,PASS
+gemini-3.5-flash-lite:move:Gemini included in primary results,True,True,PASS
+gemini-3.5-flash-lite:patch_vary_headers:Gemini included in primary results,True,True,PASS
+gemini-3.5-flash-lite:rotate:Gemini included in primary results,True,True,PASS
+gemini-3.5-flash-lite:urlencode:Gemini included in primary results,True,True,PASS
+gemini-3.5-flash-lite:overlay:Gemini included in primary results,True,True,PASS
+gemini-3.5-flash-lite:run:Gemini included in primary results,True,True,PASS
+qwen2.5-coder:7b:count_frames:ChatGPT included in primary results,True,True,PASS
+qwen2.5-coder:7b:count_frames:Human included in primary results,True,True,PASS
+qwen2.5-coder:7b:count_frames:N/A included in primary results,True,True,PASS
+qwen2.5-coder:7b:count_frames:Qwen included in primary results,True,True,PASS
+qwen2.5-coder:7b:info:ChatGPT included in primary results,True,True,PASS
+qwen2.5-coder:7b:info:Human included in primary results,True,True,PASS
+qwen2.5-coder:7b:info:N/A included in primary results,True,True,PASS
+qwen2.5-coder:7b:info:Qwen included in primary results,True,True,PASS
+qwen2.5-coder:7b:lab2xyz:ChatGPT included in primary results,True,True,PASS
+qwen2.5-coder:7b:lab2xyz:Human included in primary results,True,True,PASS
+qwen2.5-coder:7b:lab2xyz:N/A included in primary results,True,True,PASS
+qwen2.5-coder:7b:lab2xyz:Qwen included in primary results,True,True,PASS
+qwen2.5-coder:7b:move:ChatGPT included in primary results,True,True,PASS
+qwen2.5-coder:7b:move:Human included in primary results,True,True,PASS
+qwen2.5-coder:7b:move:N/A included in primary results,True,True,PASS
+qwen2.5-coder:7b:move:Qwen included in primary results,True,True,PASS
+qwen2.5-coder:7b:overlay:Human included in primary results,True,True,PASS
+qwen2.5-coder:7b:overlay:N/A included in primary results,True,True,PASS
+qwen2.5-coder:7b:patch_vary_headers:ChatGPT included in primary results,True,True,PASS
+qwen2.5-coder:7b:patch_vary_headers:Human included in primary results,True,True,PASS
+qwen2.5-coder:7b:patch_vary_headers:N/A included in primary results,True,True,PASS
+qwen2.5-coder:7b:patch_vary_headers:Qwen included in primary results,True,True,PASS
+qwen2.5-coder:7b:rotate:ChatGPT included in primary results,True,True,PASS
+qwen2.5-coder:7b:rotate:Human included in primary results,True,True,PASS
+qwen2.5-coder:7b:rotate:N/A included in primary results,True,True,PASS
+qwen2.5-coder:7b:rotate:Qwen included in primary results,True,True,PASS
+qwen2.5-coder:7b:run:ChatGPT included in primary results,True,True,PASS
+qwen2.5-coder:7b:run:Human included in primary results,True,True,PASS
+qwen2.5-coder:7b:run:N/A included in primary results,True,True,PASS
+qwen2.5-coder:7b:run:Qwen included in primary results,True,True,PASS
+qwen2.5-coder:7b:urlencode:ChatGPT included in primary results,True,True,PASS
+qwen2.5-coder:7b:urlencode:Human included in primary results,True,True,PASS
+qwen2.5-coder:7b:urlencode:N/A included in primary results,True,True,PASS
+qwen2.5-coder:7b:urlencode:Qwen included in primary results,True,True,PASS
+qwen2.5-coder:7b:count_frames:Gemini included in primary results,True,True,PASS
+qwen2.5-coder:7b:info:Gemini included in primary results,True,True,PASS
+qwen2.5-coder:7b:lab2xyz:Gemini included in primary results,True,True,PASS
+qwen2.5-coder:7b:move:Gemini included in primary results,True,True,PASS
+qwen2.5-coder:7b:patch_vary_headers:Gemini included in primary results,True,True,PASS
+qwen2.5-coder:7b:rotate:Gemini included in primary results,True,True,PASS
+qwen2.5-coder:7b:urlencode:Gemini included in primary results,True,True,PASS
+qwen2.5-coder:7b:overlay:Gemini included in primary results,True,True,PASS
+qwen2.5-coder:7b:run:Gemini included in primary results,True,True,PASS
+Django mode consistent across passes,True,True,PASS
+Change coverage,10,10,PASS
+Primary fixture/infrastructure errors,0,0,PASS
+Historical and mutation validation failures,0,0,PASS
+Audio primary vs real PCM mismatches,0,0,PASS

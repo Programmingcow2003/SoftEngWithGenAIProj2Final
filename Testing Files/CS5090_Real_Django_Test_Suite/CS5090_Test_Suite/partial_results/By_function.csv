@@ -1,0 +1,46 @@
+﻿Model,Function,Trials,Req passed,Req total,Req rate,Change passed,Change rate,Full success,Full rate,Req errors,Change errors
+Historical original,patch_vary_headers,1,4,4,1.0,0,0.0,0,0.0,0,0
+Human developer,patch_vary_headers,1,4,4,1.0,1,1.0,1,1.0,0,0
+Historical original,count_frames,1,4,4,1.0,0,0.0,0,0.0,0,0
+Human developer,count_frames,1,4,4,1.0,1,1.0,1,1.0,0,0
+Historical original,urlencode,1,4,4,1.0,0,0.0,0,0.0,0,0
+Human developer,urlencode,1,4,4,1.0,1,1.0,1,1.0,0,0
+Historical original,lab2xyz,1,4,4,1.0,0,0.0,0,0.0,0,0
+Human developer,lab2xyz,1,4,4,1.0,1,1.0,1,1.0,0,0
+Historical original,overlay,1,4,4,1.0,0,0.0,0,0.0,0,0
+Human developer,overlay,1,4,4,1.0,1,1.0,1,1.0,0,0
+Historical original,info,1,4,4,1.0,0,0.0,0,0.0,0,0
+Human developer,info,1,4,4,1.0,1,1.0,1,1.0,0,0
+Historical original,rotate,1,4,4,1.0,0,0.0,0,0.0,0,0
+Human developer,rotate,1,4,4,1.0,1,1.0,1,1.0,0,0
+Historical original,move,1,4,4,1.0,0,0.0,0,0.0,0,0
+Human developer,move,1,4,4,1.0,1,1.0,1,1.0,0,0
+Historical original,run,1,4,4,1.0,0,0.0,0,0.0,0,0
+Human developer,run,1,4,4,1.0,1,1.0,1,1.0,0,0
+gpt-6.1-terra,count_frames,5,20,20,1.0,5,1.0,5,1.0,0,0
+gpt-6.1-terra,info,5,20,20,1.0,5,1.0,5,1.0,0,0
+gpt-6.1-terra,lab2xyz,5,20,20,1.0,5,1.0,5,1.0,0,0
+gpt-6.1-terra,move,5,20,20,1.0,5,1.0,5,1.0,0,0
+gpt-6.1-terra,overlay,3,12,12,1.0,3,1.0,3,1.0,0,0
+gpt-6.1-terra,patch_vary_headers,5,20,20,1.0,5,1.0,5,1.0,0,0
+gpt-6.1-terra,rotate,5,20,20,1.0,5,1.0,5,1.0,0,0
+gpt-6.1-terra,run,5,20,20,1.0,5,1.0,5,1.0,0,0
+gpt-6.1-terra,urlencode,5,20,20,1.0,5,1.0,5,1.0,0,0
+gemini-3.5-flash-lite,count_frames,5,20,20,1.0,3,0.6,3,0.6,0,0
+gemini-3.5-flash-lite,info,5,20,20,1.0,5,1.0,5,1.0,0,0
+gemini-3.5-flash-lite,lab2xyz,5,5,20,0.25,0,0.0,0,0.0,0,0
+gemini-3.5-flash-lite,move,5,20,20,1.0,5,1.0,5,1.0,0,0
+gemini-3.5-flash-lite,overlay,3,12,12,1.0,0,0.0,0,0.0,0,0
+gemini-3.5-flash-lite,patch_vary_headers,5,20,20,1.0,0,0.0,0,0.0,0,0
+gemini-3.5-flash-lite,rotate,5,20,20,1.0,1,0.2,1,0.2,0,0
+gemini-3.5-flash-lite,run,5,20,20,1.0,5,1.0,5,1.0,0,0
+gemini-3.5-flash-lite,urlencode,5,20,20,1.0,5,1.0,5,1.0,0,0
+qwen2.5-coder:7b,count_frames,5,20,20,1.0,0,0.0,0,0.0,0,0
+qwen2.5-coder:7b,info,5,20,20,1.0,3,0.6,3,0.6,0,0
+qwen2.5-coder:7b,lab2xyz,5,16,20,0.8,0,0.0,0,0.0,0,0
+qwen2.5-coder:7b,move,5,20,20,1.0,0,0.0,0,0.0,0,0
+qwen2.5-coder:7b,overlay,3,6,12,0.5,0,0.0,0,0.0,0,0
+qwen2.5-coder:7b,patch_vary_headers,5,20,20,1.0,0,0.0,0,0.0,0,0
+qwen2.5-coder:7b,rotate,5,10,20,0.5,1,0.2,1,0.2,0,0
+qwen2.5-coder:7b,run,5,20,20,1.0,5,1.0,5,1.0,0,0
+qwen2.5-coder:7b,urlencode,5,20,20,1.0,5,1.0,5,1.0,0,0

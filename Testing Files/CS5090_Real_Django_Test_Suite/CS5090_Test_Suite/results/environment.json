@@ -1,0 +1,14 @@
+{
+  "python": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+  "django": "5.2.20",
+  "partial_without_django": false,
+  "numpy": "2.2.6",
+  "scikit-image": "0.25.2",
+  "pydub": "0.25.1",
+  "input_file_sha256": {
+    "Gemini_Maintenance_Results.csv": "b7740ceddb1c8947812d136f34827312c2870476ae2565a2f2c9be2a64810515",
+    "GPT_Maintenance_Results.csv": "c83bcbba6418a764ced57cb9ee65f112f427ddc5982ce9e002d945b9ffa3ce7e",
+    "Qwen_Maintenance_Results.csv": "ec0eb81e43c85ccfaf0f288fe08b09c784445b18e1d2faabf70d24898b74f752",
+    "expierement_functions.csv": "8f611ef9f906d766a77dbd3fb52a870fc318d9e68b2a7b8b87e5a27651d8af48"
+  }
+}

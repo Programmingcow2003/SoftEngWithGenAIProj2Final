@@ -1,0 +1,16 @@
+﻿Model,Documentation,Trials,Req passed,Req total,Req rate,Change passed,Change rate,Full success,Full rate,Req errors,Change errors
+gpt-6.1-terra,ChatGPT,8,32,32,1.0,8,1.0,8,1.0,0,0
+gpt-6.1-terra,Human,8,32,32,1.0,8,1.0,8,1.0,0,0
+gpt-6.1-terra,N/A,8,32,32,1.0,8,1.0,8,1.0,0,0
+gpt-6.1-terra,Qwen,8,32,32,1.0,8,1.0,8,1.0,0,0
+gpt-6.1-terra,Gemini,8,32,32,1.0,8,1.0,8,1.0,0,0
+gemini-3.5-flash-lite,ChatGPT,8,29,32,0.90625,5,0.625,5,0.625,0,0
+gemini-3.5-flash-lite,Human,8,29,32,0.90625,4,0.5,4,0.5,0,0
+gemini-3.5-flash-lite,N/A,8,29,32,0.90625,6,0.75,6,0.75,0,0
+gemini-3.5-flash-lite,Qwen,8,29,32,0.90625,4,0.5,4,0.5,0,0
+gemini-3.5-flash-lite,Gemini,8,29,32,0.90625,5,0.625,5,0.625,0,0
+qwen2.5-coder:7b,ChatGPT,8,28,32,0.875,3,0.375,3,0.375,0,0
+qwen2.5-coder:7b,Human,8,28,32,0.875,3,0.375,3,0.375,0,0
+qwen2.5-coder:7b,N/A,8,32,32,1.0,3,0.375,3,0.375,0,0
+qwen2.5-coder:7b,Qwen,8,30,32,0.9375,3,0.375,3,0.375,0,0
+qwen2.5-coder:7b,Gemini,8,28,32,0.875,2,0.25,2,0.25,0,0

@@ -1,0 +1,4 @@
+﻿Model,Completed responses,Evaluated responses,API error/other,Missing,Planned
+gpt-6.1-terra,48,43,0,2,50
+gemini-3.5-flash-lite,48,43,0,2,50
+qwen2.5-coder:7b,48,43,0,2,50

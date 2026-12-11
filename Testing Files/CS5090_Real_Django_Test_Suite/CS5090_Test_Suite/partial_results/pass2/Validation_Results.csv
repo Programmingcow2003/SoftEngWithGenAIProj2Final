@@ -1,0 +1,58 @@
+﻿candidate_id,function,expected,observed,result
+historical_original:patch_vary_headers,patch_vary_headers,"{'R1': 'PASS', 'R2': 'PASS', 'R3': 'PASS', 'R4': 'PASS', 'CHANGE': 'FAIL'}","{'R1': 'PASS', 'R2': 'PASS', 'R3': 'PASS', 'R4': 'PASS', 'CHANGE': 'FAIL'}",PASS
+human_modified:patch_vary_headers,patch_vary_headers,"{'R1': 'PASS', 'R2': 'PASS', 'R3': 'PASS', 'R4': 'PASS', 'CHANGE': 'PASS'}","{'R1': 'PASS', 'R2': 'PASS', 'R3': 'PASS', 'R4': 'PASS', 'CHANGE': 'PASS'}",PASS
+historical_original:count_frames,count_frames,"{'R1': 'PASS', 'R2': 'PASS', 'R3': 'PASS', 'R4': 'PASS', 'CHANGE': 'FAIL'}","{'R1': 'PASS', 'R2': 'PASS', 'R3': 'PASS', 'R4': 'PASS', 'CHANGE': 'FAIL'}",PASS
+human_modified:count_frames,count_frames,"{'R1': 'PASS', 'R2': 'PASS', 'R3': 'PASS', 'R4': 'PASS', 'CHANGE': 'PASS'}","{'R1': 'PASS', 'R2': 'PASS', 'R3': 'PASS', 'R4': 'PASS', 'CHANGE': 'PASS'}",PASS
+historical_original:urlencode,urlencode,"{'R1': 'PASS', 'R2': 'PASS', 'R3': 'PASS', 'R4': 'PASS', 'CHANGE': 'FAIL'}","{'R1': 'PASS', 'R2': 'PASS', 'R3': 'PASS', 'R4': 'PASS', 'CHANGE': 'FAIL'}",PASS
+human_modified:urlencode,urlencode,"{'R1': 'PASS', 'R2': 'PASS', 'R3': 'PASS', 'R4': 'PASS', 'CHANGE': 'PASS'}","{'R1': 'PASS', 'R2': 'PASS', 'R3': 'PASS', 'R4': 'PASS', 'CHANGE': 'PASS'}",PASS
+historical_original:lab2xyz,lab2xyz,"{'R1': 'PASS', 'R2': 'PASS', 'R3': 'PASS', 'R4': 'PASS', 'CHANGE': 'FAIL'}","{'R1': 'PASS', 'R2': 'PASS', 'R3': 'PASS', 'R4': 'PASS', 'CHANGE': 'FAIL'}",PASS
+human_modified:lab2xyz,lab2xyz,"{'R1': 'PASS', 'R2': 'PASS', 'R3': 'PASS', 'R4': 'PASS', 'CHANGE': 'PASS'}","{'R1': 'PASS', 'R2': 'PASS', 'R3': 'PASS', 'R4': 'PASS', 'CHANGE': 'PASS'}",PASS
+historical_original:overlay,overlay,"{'R1': 'PASS', 'R2': 'PASS', 'R3': 'PASS', 'R4': 'PASS', 'CHANGE': 'FAIL'}","{'R1': 'PASS', 'R2': 'PASS', 'R3': 'PASS', 'R4': 'PASS', 'CHANGE': 'FAIL'}",PASS
+human_modified:overlay,overlay,"{'R1': 'PASS', 'R2': 'PASS', 'R3': 'PASS', 'R4': 'PASS', 'CHANGE': 'PASS'}","{'R1': 'PASS', 'R2': 'PASS', 'R3': 'PASS', 'R4': 'PASS', 'CHANGE': 'PASS'}",PASS
+historical_original:info,info,"{'R1': 'PASS', 'R2': 'PASS', 'R3': 'PASS', 'R4': 'PASS', 'CHANGE': 'FAIL'}","{'R1': 'PASS', 'R2': 'PASS', 'R3': 'PASS', 'R4': 'PASS', 'CHANGE': 'FAIL'}",PASS
+human_modified:info,info,"{'R1': 'PASS', 'R2': 'PASS', 'R3': 'PASS', 'R4': 'PASS', 'CHANGE': 'PASS'}","{'R1': 'PASS', 'R2': 'PASS', 'R3': 'PASS', 'R4': 'PASS', 'CHANGE': 'PASS'}",PASS
+historical_original:rotate,rotate,"{'R1': 'PASS', 'R2': 'PASS', 'R3': 'PASS', 'R4': 'PASS', 'CHANGE': 'FAIL'}","{'R1': 'PASS', 'R2': 'PASS', 'R3': 'PASS', 'R4': 'PASS', 'CHANGE': 'FAIL'}",PASS
+human_modified:rotate,rotate,"{'R1': 'PASS', 'R2': 'PASS', 'R3': 'PASS', 'R4': 'PASS', 'CHANGE': 'PASS'}","{'R1': 'PASS', 'R2': 'PASS', 'R3': 'PASS', 'R4': 'PASS', 'CHANGE': 'PASS'}",PASS
+historical_original:move,move,"{'R1': 'PASS', 'R2': 'PASS', 'R3': 'PASS', 'R4': 'PASS', 'CHANGE': 'FAIL'}","{'R1': 'PASS', 'R2': 'PASS', 'R3': 'PASS', 'R4': 'PASS', 'CHANGE': 'FAIL'}",PASS
+human_modified:move,move,"{'R1': 'PASS', 'R2': 'PASS', 'R3': 'PASS', 'R4': 'PASS', 'CHANGE': 'PASS'}","{'R1': 'PASS', 'R2': 'PASS', 'R3': 'PASS', 'R4': 'PASS', 'CHANGE': 'PASS'}",PASS
+historical_original:run,run,"{'R1': 'PASS', 'R2': 'PASS', 'R3': 'PASS', 'R4': 'PASS', 'CHANGE': 'FAIL'}","{'R1': 'PASS', 'R2': 'PASS', 'R3': 'PASS', 'R4': 'PASS', 'CHANGE': 'FAIL'}",PASS
+human_modified:run,run,"{'R1': 'PASS', 'R2': 'PASS', 'R3': 'PASS', 'R4': 'PASS', 'CHANGE': 'PASS'}","{'R1': 'PASS', 'R2': 'PASS', 'R3': 'PASS', 'R4': 'PASS', 'CHANGE': 'PASS'}",PASS
+mutant:patch_vary_headers:R1,patch_vary_headers,R1 FAIL,FAIL,PASS
+mutant:patch_vary_headers:R2,patch_vary_headers,R2 FAIL,FAIL,PASS
+mutant:patch_vary_headers:R3,patch_vary_headers,R3 FAIL,FAIL,PASS
+mutant:patch_vary_headers:R4,patch_vary_headers,R4 FAIL,FAIL,PASS
+mutant:count_frames:R1,count_frames,R1 FAIL,FAIL,PASS
+mutant:count_frames:R2,count_frames,R2 FAIL,FAIL,PASS
+mutant:count_frames:R3,count_frames,R3 FAIL,FAIL,PASS
+mutant:count_frames:R4,count_frames,R4 FAIL,FAIL,PASS
+mutant:urlencode:R1,urlencode,R1 FAIL,FAIL,PASS
+mutant:urlencode:R2,urlencode,R2 FAIL,FAIL,PASS
+mutant:urlencode:R3,urlencode,R3 FAIL,FAIL,PASS
+mutant:urlencode:R4,urlencode,R4 FAIL,FAIL,PASS
+mutant:lab2xyz:R1,lab2xyz,R1 FAIL,FAIL,PASS
+mutant:lab2xyz:R2,lab2xyz,R2 FAIL,FAIL,PASS
+mutant:lab2xyz:R3,lab2xyz,R3 FAIL,FAIL,PASS
+mutant:lab2xyz:R4,lab2xyz,R4 FAIL,FAIL,PASS
+mutant:overlay:R1,overlay,R1 FAIL,FAIL,PASS
+mutant:overlay:R2,overlay,R2 FAIL,FAIL,PASS
+mutant:overlay:R3,overlay,R3 FAIL,FAIL,PASS
+mutant:overlay:R4,overlay,R4 FAIL,FAIL,PASS
+mutant:info:R1,info,R1 FAIL,FAIL,PASS
+mutant:info:R2,info,R2 FAIL,FAIL,PASS
+mutant:info:R3,info,R3 FAIL,FAIL,PASS
+mutant:info:R4,info,R4 FAIL,FAIL,PASS
+mutant:rotate:R1,rotate,R1 FAIL,FAIL,PASS
+mutant:rotate:R2,rotate,R2 FAIL,FAIL,PASS
+mutant:rotate:R3,rotate,R3 FAIL,FAIL,PASS
+mutant:rotate:R4,rotate,R4 FAIL,FAIL,PASS
+mutant:move:R1,move,R1 FAIL,FAIL,PASS
+mutant:move:R2,move,R2 FAIL,FAIL,PASS
+mutant:move:R3,move,R3 FAIL,FAIL,PASS
+mutant:move:R4,move,R4 FAIL,FAIL,PASS
+mutant:run:R1,run,R1 FAIL,FAIL,PASS
+mutant:run:R2,run,R2 FAIL,FAIL,PASS
+mutant:run:R3,run,R3 FAIL,FAIL,PASS
+mutant:run:R4,run,R4 FAIL,FAIL,PASS
+historical_original:overlay:real_audio,overlay,"All R PASS, CHANGE FAIL","{'R1': 'PASS', 'R2': 'PASS', 'R3': 'PASS', 'R4': 'PASS', 'CHANGE': 'FAIL'}",PASS
+human_modified:overlay:real_audio,overlay,"All R PASS, CHANGE PASS","{'R1': 'PASS', 'R2': 'PASS', 'R3': 'PASS', 'R4': 'PASS', 'CHANGE': 'PASS'}",PASS
+installed_pydub:overlay:real_audio,overlay,"All R PASS, CHANGE PASS","{'R1': 'PASS', 'R2': 'PASS', 'R3': 'PASS', 'R4': 'PASS', 'CHANGE': 'PASS'}",PASS

@@ -1,0 +1,18 @@
+﻿Model,Documentation,R passed,Change,Django version,Evidence,Code hash
+GPT,ChatGPT,4,PASS,5.2.20,USER-REPORTED; exact code and prompt matched,4635ec7d1f25b5f58b97a8565b1d86b295b9cf637e185078c618dfeddc5cda31
+GPT,Human,4,PASS,5.2.20,USER-REPORTED; exact code and prompt matched,fa1bacccd1198276016fb18b2a1a53fbc045e7d139c35a60dd780a4ccb95f3b5
+GPT,N/A,4,FAIL,5.2.20,USER-REPORTED; exact code and prompt matched,57baefc876c309c39b247c77f3aa6fd2dcb215822ebea7d83d782e87b4e7e9da
+GPT,Qwen,4,PASS,5.2.20,USER-REPORTED; exact code and prompt matched,fa1bacccd1198276016fb18b2a1a53fbc045e7d139c35a60dd780a4ccb95f3b5
+GPT,Gemini,4,PASS,5.2.20,USER-REPORTED; exact code and prompt matched,33a968623d84e66cc55303da55f543a0ffa2fd0a7ccdb2c54966128eb10e6329
+Qwen,ChatGPT,1,FAIL,5.2.20,USER-REPORTED; exact code and prompt matched,9117682b7d1db48fdc2a04e43dcf8c14929e9a3faa54d004852840ceeddb7eaf
+Qwen,Human,1,FAIL,5.2.20,USER-REPORTED; exact code and prompt matched,6ca6564c412a2c32859082482ecae2c0380e1c87bfb2bc5c589ab237ab2d19bc
+Qwen,N/A,4,PASS,5.2.20,USER-REPORTED; exact code and prompt matched,c81db2560bdcc3767907fce01b3203029c9eae41ddd47be7e4f6b77cc65afe55
+Qwen,Qwen,4,FAIL,5.2.20,USER-REPORTED; exact code and prompt matched,6d60d564cd8b47d15a538a205229f0b9f1990c7a3f408639e1da64a63084a9b5
+Qwen,Gemini,4,FAIL,5.2.20,USER-REPORTED; exact code and prompt matched,610fb915df37af25cc8a41badf67eb7bff3bb4000b13496d800eef0c283a95e5
+Gemini,ChatGPT,4,PASS,5.2.20,USER-REPORTED; exact code and prompt matched,8345abd2fb3e8b77f64189347327c0f0b78f04797dfe4e33c561161c1a4e96ca
+Gemini,Human,4,PASS,5.2.20,USER-REPORTED; exact code and prompt matched,fa1bacccd1198276016fb18b2a1a53fbc045e7d139c35a60dd780a4ccb95f3b5
+Gemini,N/A,4,PASS,5.2.20,USER-REPORTED; exact code and prompt matched,c0b1438f2779f777dff23a4c13023748dee632fa0af61a3050ffb3d8cb723474
+Gemini,Qwen,4,PASS,5.2.20,USER-REPORTED; exact code and prompt matched,63da3a321efb5254bd085b69a0524036564f3ad32ba5b5cee5457863ed3acd26
+Gemini,Gemini,,NOT RUN,5.2.20,AST equivalent to previously tested Gemini/ChatGPT code; new trial not directly tested,8345abd2fb3e8b77f64189347327c0f0b78f04797dfe4e33c561161c1a4e96ca
+Historical original,N/A,4,PASS,5.2.20,USER-REPORTED historical control,1bed7ed7603fd1bc721a23eb81f84eb7c50cd530d855f2c121e53ac2597c0488
+Human developer,N/A,4,PASS,5.2.20,USER-REPORTED historical control,974f0fe5a9cd857a48404e4bf7f66064cd25aab708f71dfb074f6ab117883e7d

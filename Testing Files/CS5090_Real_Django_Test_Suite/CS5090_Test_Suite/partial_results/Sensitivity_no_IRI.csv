@@ -1,0 +1,6 @@
+﻿Model,Trials,Req passed,Req total,Req rate,Change passed,Change rate,Full success,Full rate,Req errors,Change errors
+Historical original,9,36,36,1.0,0,0.0,0,0.0,0,0
+Human developer,9,36,36,1.0,9,1.0,9,1.0,0,0
+gpt-6.1-terra,43,172,172,1.0,43,1.0,43,1.0,0,0
+gemini-3.5-flash-lite,43,157,172,0.9127906976744186,24,0.5581395348837209,24,0.5581395348837209,0,0
+qwen2.5-coder:7b,43,152,172,0.8837209302325582,14,0.32558139534883723,14,0.32558139534883723,0,0
