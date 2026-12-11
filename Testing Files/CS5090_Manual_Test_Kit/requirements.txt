@@ -1,0 +1,7 @@
+pytest
+numpy
+scipy
+scikit-image
+pydub
+tqdm
+imageio-ffmpeg

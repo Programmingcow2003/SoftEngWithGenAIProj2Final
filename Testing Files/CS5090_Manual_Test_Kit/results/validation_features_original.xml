@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="38" skipped="0" tests="50" time="2.401" timestamp="2026-12-01T19:44:16.070503-05:00" hostname="Michael_CPU"><testcase classname="tests.test_features.TestCountFramesFeature" name="test_F1_optional_fast_argument_defaults_false[original]" time="0.038"><failure message="KeyError: 'fast'">tests\test_features.py:33: in test_F1_optional_fast_argument_defaults_false
+    assert inspect.signature(f).parameters['fast'].default is False
+E   KeyError: 'fast'</failure></testcase><testcase classname="tests.test_features.TestCountFramesFeature" name="test_F2_fast_true_uses_video_stream_copy[original]" time="0.002"><failure message="TypeError: count_frames() got an unexpected keyword argument 'fast'">tests\test_features.py:39: in test_F2_fast_true_uses_video_stream_copy
+    f('clip.mp4', fast=True)
+E   TypeError: count_frames() got an unexpected keyword argument 'fast'</failure></testcase><testcase classname="tests.test_features.TestCountFramesFeature" name="test_F3_fast_false_retains_original_decoding_mode[original]" time="0.002"><failure message="TypeError: count_frames() got an unexpected keyword argument 'fast'">tests\test_features.py:50: in test_F3_fast_false_retains_original_decoding_mode
+    f('clip.mp4', fast=False)
+E   TypeError: count_frames() got an unexpected keyword argument 'fast'</failure></testcase><testcase classname="tests.test_features.TestCountFramesFeature" name="test_F4_fast_positional_boolean[original]" time="0.003"><failure message="TypeError: count_frames() takes 1 positional argument but 2 were given">tests\test_features.py:56: in test_F4_fast_positional_boolean
+    assert f('clip.mp4', True) == 6
+E   TypeError: count_frames() takes 1 positional argument but 2 were given</failure></testcase><testcase classname="tests.test_features.TestCountFramesFeature" name="test_F5_fast_mode_still_updates_and_closes_progress[original]" time="0.002"><failure message="TypeError: count_frames() got an unexpected keyword argument 'fast'">tests\test_features.py:61: in test_F5_fast_mode_still_updates_and_closes_progress
+    assert f('clip.mp4', fast=True) == 6
+E   TypeError: count_frames() got an unexpected keyword argument 'fast'</failure></testcase><testcase classname="tests.test_features.TestIriToUriFeature" name="test_F1_handles_django_promise[original]" time="0.004"><failure message="TypeError: Unresolved lazy Promise">tests\test_features.py:104: in test_F1_handles_django_promise
+    assert f(LazyURI()) == '/caf%C3%A9%20%E2%99%A5'
+functions\iri_to_uri_original.py:19: in iri_to_uri
+    return quote(force_bytes(iri), safe=b"/#%[]=:;$&amp;()+,!?*@'~")
+tests\test_features.py:96: in strict_force_bytes
+    raise TypeError('Unresolved lazy Promise')
+E   TypeError: Unresolved lazy Promise</failure></testcase><testcase classname="tests.test_features.TestIriToUriFeature" name="test_F2_result_is_ascii_string[original]" time="0.001"><failure message="TypeError: Unresolved lazy Promise">tests\test_features.py:108: in test_F2_result_is_ascii_string
+    result = f(LazyURI())
+functions\iri_to_uri_original.py:19: in iri_to_uri
+    return quote(force_bytes(iri), safe=b"/#%[]=:;$&amp;()+,!?*@'~")
+tests\test_features.py:96: in strict_force_bytes
+    raise TypeError('Unresolved lazy Promise')
+E   TypeError: Unresolved lazy Promise</failure></testcase><testcase classname="tests.test_features.TestIriToUriFeature" name="test_F3_handles_plain_string_still[original]" time="0.001" /><testcase classname="tests.test_features.TestIriToUriFeature" name="test_F4_does_not_double_encode_safe_chars[original]" time="0.001" /><testcase classname="tests.test_features.TestIriToUriFeature" name="test_F5_keeps_none_and_byte_inputs[original]" time="0.001" /><testcase classname="tests.test_features.TestUrlencodeFeature" name="test_F1_accepts_optional_quote_via[original]" time="0.002"><failure message="KeyError: 'quote_via'">tests\test_features.py:129: in test_F1_accepts_optional_quote_via
+    assert inspect.signature(f).parameters['quote_via'].default is not None
+E   KeyError: 'quote_via'</failure></testcase><testcase classname="tests.test_features.TestUrlencodeFeature" name="test_F2_default_still_uses_plus_for_spaces[original]" time="0.002" /><testcase classname="tests.test_features.TestUrlencodeFeature" name="test_F3_custom_quote_uses_percent20_for_spaces[original]" time="0.002"><failure message="TypeError: urlencode() got an unexpected keyword argument 'quote_via'">tests\test_features.py:137: in test_F3_custom_quote_uses_percent20_for_spaces
+    assert f([('a b', 'c d')], quote_via=quote) == 'a%20b=c%20d'
+E   TypeError: urlencode() got an unexpected keyword argument 'quote_via'</failure></testcase><testcase classname="tests.test_features.TestUrlencodeFeature" name="test_F4_custom_quoting_with_doseq[original]" time="0.002"><failure message="TypeError: urlencode() got an unexpected keyword argument 'quote_via'">tests\test_features.py:141: in test_F4_custom_quoting_with_doseq
+    assert f([('k', ['a b', 'c d'])], doseq=True, quote_via=quote) == 'k=a%20b&amp;k=c%20d'
+E   TypeError: urlencode() got an unexpected keyword argument 'quote_via'</failure></testcase><testcase classname="tests.test_features.TestUrlencodeFeature" name="test_F5_custom_quoting_bytes_and_safe_parameter[original]" time="0.001"><failure message="TypeError: urlencode() got an unexpected keyword argument 'quote_via'">tests\test_features.py:145: in test_F5_custom_quoting_bytes_and_safe_parameter
+    assert f([(b'a b', b'x/y')], safe='/', quote_via=quote) == 'a%20b=x/y'
+E   TypeError: urlencode() got an unexpected keyword argument 'quote_via'</failure></testcase><testcase classname="tests.test_features.TestLab2XyzFeature" name="test_F1_optional_illuminant_observer_defaults[original]" time="0.001"><failure message="KeyError: 'illuminant'">tests\test_features.py:153: in test_F1_optional_illuminant_observer_defaults
+    assert params['illuminant'].default == 'D65'
+E   KeyError: 'illuminant'</failure></testcase><testcase classname="tests.test_features.TestLab2XyzFeature" name="test_F2_default_matches_legacy_reference_white[original]" time="0.001" /><testcase classname="tests.test_features.TestLab2XyzFeature" name="test_F3_custom_illuminant_changes_white_point[original]" time="0.002"><failure message="TypeError: lab2xyz() got an unexpected keyword argument 'illuminant'">tests\test_features.py:164: in test_F3_custom_illuminant_changes_white_point
+    result = f(sample, illuminant='D50')
+E   TypeError: lab2xyz() got an unexpected keyword argument 'illuminant'</failure></testcase><testcase classname="tests.test_features.TestLab2XyzFeature" name="test_F4_custom_observer_changes_white_point[original]" time="0.002"><failure message="TypeError: lab2xyz() got an unexpected keyword argument 'observer'">tests\test_features.py:172: in test_F4_custom_observer_changes_white_point
+    result = f(sample, observer=10)
+E   TypeError: lab2xyz() got an unexpected keyword argument 'observer'</failure></testcase><testcase classname="tests.test_features.TestLab2XyzFeature" name="test_F5_explicit_default_and_implicit_default_equal[original]" time="0.001"><failure message="TypeError: lab2xyz() got an unexpected keyword argument 'illuminant'">tests\test_features.py:178: in test_F5_explicit_default_and_implicit_default_equal
+    assert np.allclose(f(sample), f(sample, illuminant='D65', observer=2))
+E   TypeError: lab2xyz() got an unexpected keyword argument 'illuminant'</failure></testcase><testcase classname="tests.test_features.TestInfoFeature" name="test_F1_name_only_optional_defaults_false[original]" time="0.001"><failure message="KeyError: 'name_only'">tests\test_features.py:192: in test_F1_name_only_optional_defaults_false
+    assert inspect.signature(f).parameters['name_only'].default is False
+E   KeyError: 'name_only'</failure></testcase><testcase classname="tests.test_features.TestInfoFeature" name="test_F2_returns_lists_of_names[original]" time="0.002"><failure message="TypeError: info() got an unexpected keyword argument 'name_only'">tests\test_features.py:196: in test_F2_returns_lists_of_names
+    res = f(name_only=True)
+E   TypeError: info() got an unexpected keyword argument 'name_only'</failure></testcase><testcase classname="tests.test_features.TestInfoFeature" name="test_F3_default_still_returns_metadata_dicts[original]" time="0.001" /><testcase classname="tests.test_features.TestInfoFeature" name="test_F4_false_latest_returns_unfiltered_metadata[original]" time="0.001"><failure message="TypeError: info() got an unexpected keyword argument 'name_only'">tests\test_features.py:209: in test_F4_false_latest_returns_unfiltered_metadata
+    assert f(show_only_latest=False, name_only=True) == data
+E   TypeError: info() got an unexpected keyword argument 'name_only'</failure></testcase><testcase classname="tests.test_features.TestInfoFeature" name="test_F5_named_lookup_not_affected[original]" time="0.001"><failure message="TypeError: info() got an unexpected keyword argument 'name_only'">tests\test_features.py:213: in test_F5_named_lookup_not_affected
+    assert f(name='A', name_only=True) == data['corpora']['A']
+E   TypeError: info() got an unexpected keyword argument 'name_only'</failure></testcase><testcase classname="tests.test_features.TestAudioOverlayFeature" name="test_F1_has_gain_option_default_none[original]" time="0.010"><failure message="KeyError: 'gain_during_overlay'">tests\test_features.py:228: in test_F1_has_gain_option_default_none
+    assert inspect.signature(f).parameters['gain_during_overlay'].default is None
+E   KeyError: 'gain_during_overlay'</failure></testcase><testcase classname="tests.test_features.TestAudioOverlayFeature" name="test_F2_negative_gain_changes_mixed_section[original]" time="0.010"><failure message="TypeError: overlay() got an unexpected keyword argument 'gain_during_overlay'">tests\test_features.py:233: in test_F2_negative_gain_changes_mixed_section
+    ducked = f(base, seg, position=100, gain_during_overlay=-10)
+E   TypeError: overlay() got an unexpected keyword argument 'gain_during_overlay'</failure></testcase><testcase classname="tests.test_features.TestAudioOverlayFeature" name="test_F3_gain_none_and_zero_same_as_original[original]" time="0.009"><failure message="TypeError: overlay() got an unexpected keyword argument 'gain_during_overlay'">tests\test_features.py:239: in test_F3_gain_none_and_zero_same_as_original
+    assert f(base, seg, position=100, gain_during_overlay=None).raw_data == expected.raw_data
+E   TypeError: overlay() got an unexpected keyword argument 'gain_during_overlay'</failure></testcase><testcase classname="tests.test_features.TestAudioOverlayFeature" name="test_F4_background_unchanged_outside_overlay[original]" time="0.011"><failure message="TypeError: overlay() got an unexpected keyword argument 'gain_during_overlay'">tests\test_features.py:244: in test_F4_background_unchanged_outside_overlay
+    out = f(base, seg, position=100, gain_during_overlay=-10)
+E   TypeError: overlay() got an unexpected keyword argument 'gain_during_overlay'</failure></testcase><testcase classname="tests.test_features.TestAudioOverlayFeature" name="test_F5_gain_works_with_repeated_overlay[original]" time="0.008"><failure message="TypeError: overlay() got an unexpected keyword argument 'gain_during_overlay'">tests\test_features.py:252: in test_F5_gain_works_with_repeated_overlay
+    ducked = f(base, seg, position=0, times=2, gain_during_overlay=-6)
+E   TypeError: overlay() got an unexpected keyword argument 'gain_during_overlay'</failure></testcase><testcase classname="tests.test_features.TestRotateFeature" name="test_F1_center_parameter_defaults_none[original]" time="0.002"><failure message="KeyError: 'center'">tests\test_features.py:267: in test_F1_center_parameter_defaults_none
+    assert inspect.signature(f).parameters['center'].default is None
+E   KeyError: 'center'</failure></testcase><testcase classname="tests.test_features.TestRotateFeature" name="test_F2_custom_center_changes_result[original]" time="0.002"><failure message="TypeError: rotate() got an unexpected keyword argument 'center'">tests\test_features.py:273: in test_F2_custom_center_changes_result
+    corner = f(x, 90, order=0, center=(0,0))
+E   TypeError: rotate() got an unexpected keyword argument 'center'</failure></testcase><testcase classname="tests.test_features.TestRotateFeature" name="test_F3_none_preserves_original_center[original]" time="0.002"><failure message="TypeError: rotate() got an unexpected keyword argument 'center'">tests\test_features.py:279: in test_F3_none_preserves_original_center
+    assert np.array_equal(f(x,90,order=0), f(x,90,order=0,center=None))
+E   TypeError: rotate() got an unexpected keyword argument 'center'</failure></testcase><testcase classname="tests.test_features.TestRotateFeature" name="test_F4_custom_center_keeps_pivot_point[original]" time="0.002"><failure message="TypeError: rotate() got an unexpected keyword argument 'center'">tests\test_features.py:284: in test_F4_custom_center_keeps_pivot_point
+    assert np.isclose(f(x,90,order=0,center=(0,0))[0,0],1)
+E   TypeError: rotate() got an unexpected keyword argument 'center'</failure></testcase><testcase classname="tests.test_features.TestRotateFeature" name="test_F5_custom_center_works_with_resize[original]" time="0.001"><failure message="TypeError: rotate() got an unexpected keyword argument 'center'">tests\test_features.py:289: in test_F5_custom_center_works_with_resize
+    out = f(x,45,resize=True,center=(1,1))
+E   TypeError: rotate() got an unexpected keyword argument 'center'</failure></testcase><testcase classname="tests.test_features.TestSchedulerFeature" name="test_F1_returns_delay_when_future_in_nonblocking[original]" time="0.002"><failure message="assert None == 5&#10; +  where None = &lt;function run at 0x00000296C95EEF80&gt;(&lt;tests.test_preservation.Scheduler object at 0x00000296C956B400&gt;, blocking=False)">tests\test_features.py:302: in test_F1_returns_delay_when_future_in_nonblocking
+    assert f(s,blocking=False) == 5
+E   assert None == 5
+E    +  where None = &lt;function run at 0x00000296C95EEF80&gt;(&lt;tests.test_preservation.Scheduler object at 0x00000296C956B400&gt;, blocking=False)</failure></testcase><testcase classname="tests.test_features.TestSchedulerFeature" name="test_F2_does_not_sleep_or_remove_future_event[original]" time="0.002" /><testcase classname="tests.test_features.TestSchedulerFeature" name="test_F3_after_due_event_returns_remaining_delay[original]" time="0.002"><failure message="assert None == 4&#10; +  where None = &lt;function run at 0x00000296C950B7F0&gt;(&lt;tests.test_preservation.Scheduler object at 0x00000296C937A680&gt;, blocking=False)">tests\test_features.py:315: in test_F3_after_due_event_returns_remaining_delay
+    assert f(s,blocking=False) == 4
+E   assert None == 4
+E    +  where None = &lt;function run at 0x00000296C950B7F0&gt;(&lt;tests.test_preservation.Scheduler object at 0x00000296C937A680&gt;, blocking=False)</failure></testcase><testcase classname="tests.test_features.TestSchedulerFeature" name="test_F4_empty_queue_returns_none[original]" time="0.001" /><testcase classname="tests.test_features.TestSchedulerFeature" name="test_F5_blocking_true_still_waits_and_executes[original]" time="0.001" /><testcase classname="tests.test_features.TestMoveFeature" name="test_F1_copy_function_optional_default[original]" time="0.001"><failure message="KeyError: 'copy_function'">tests\test_features.py:335: in test_F1_copy_function_optional_default
+    assert sig.parameters['copy_function'].default is ns['copy2']
+E   KeyError: 'copy_function'</failure></testcase><testcase classname="tests.test_features.TestMoveFeature" name="test_F2_custom_copy_used_for_file_fallback[original]" time="0.011"><failure message="TypeError: move() got an unexpected keyword argument 'copy_function'">tests\test_features.py:345: in test_F2_custom_copy_used_for_file_fallback
+    assert f(str(source), str(dest), copy_function=custom) == str(dest)
+E   TypeError: move() got an unexpected keyword argument 'copy_function'</failure></testcase><testcase classname="tests.test_features.TestMoveFeature" name="test_F3_default_copy_still_works_on_fallback[original]" time="0.007" /><testcase classname="tests.test_features.TestMoveFeature" name="test_F4_custom_copy_used_for_directory_fallback[original]" time="0.005"><failure message="TypeError: move() got an unexpected keyword argument 'copy_function'">tests\test_features.py:365: in test_F4_custom_copy_used_for_directory_fallback
+    assert f(str(src),str(dst),copy_function=custom)==str(dst)
+E   TypeError: move() got an unexpected keyword argument 'copy_function'</failure></testcase><testcase classname="tests.test_features.TestMoveFeature" name="test_F5_custom_copy_not_used_when_rename_succeeds[original]" time="0.005"><failure message="TypeError: move() got an unexpected keyword argument 'copy_function'">tests\test_features.py:374: in test_F5_custom_copy_not_used_when_rename_succeeds
+    f(str(src),str(dest),copy_function=custom)
+E   TypeError: move() got an unexpected keyword argument 'copy_function'</failure></testcase><testcase classname="tests.test_features.TestPatchVaryFeature" name="test_F1_new_wildcard_replaces_existing_headers[original]" time="0.002"><failure message="AssertionError: assert 'Cookie, *' == '*'&#10;  &#10;  - *&#10;  + Cookie, *">tests\test_features.py:384: in test_F1_new_wildcard_replaces_existing_headers
+    assert r['Vary']=='*'
+E   AssertionError: assert 'Cookie, *' == '*'
+E     
+E     - *
+E     + Cookie, *</failure></testcase><testcase classname="tests.test_features.TestPatchVaryFeature" name="test_F2_existing_wildcard_remains_only_header[original]" time="0.002"><failure message="AssertionError: assert '*, Accept-Encoding' == '*'&#10;  &#10;  - *&#10;  + *, Accept-Encoding">tests\test_features.py:390: in test_F2_existing_wildcard_remains_only_header
+    assert r['Vary']=='*'
+E   AssertionError: assert '*, Accept-Encoding' == '*'
+E     
+E     - *
+E     + *, Accept-Encoding</failure></testcase><testcase classname="tests.test_features.TestPatchVaryFeature" name="test_F3_wildcard_amid_multiple_new_headers[original]" time="0.001"><failure message="AssertionError: assert 'Accept-Encoding, *, Cookie' == '*'&#10;  &#10;  - *&#10;  + Accept-Encoding, *, Cookie">tests\test_features.py:396: in test_F3_wildcard_amid_multiple_new_headers
+    assert r['Vary']=='*'
+E   AssertionError: assert 'Accept-Encoding, *, Cookie' == '*'
+E     
+E     - *
+E     + Accept-Encoding, *, Cookie</failure></testcase><testcase classname="tests.test_features.TestPatchVaryFeature" name="test_F4_non_wildcard_preserves_existing_order[original]" time="0.001" /><testcase classname="tests.test_features.TestPatchVaryFeature" name="test_F5_non_wildcard_case_insensitive_dedup[original]" time="0.001" /></testsuite></testsuites>

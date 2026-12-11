@@ -1,0 +1,21 @@
+CS5090 MANUAL TEST KIT — WINDOWS
+================================
+
+1. Unzip the folder and open CS5090_Manual_Test_Kit.
+2. Double-click INSTALL.bat (once; requires Python 3.10 installed).
+3. Double-click VALIDATE.bat to verify the historical reference tests.
+4. Save each AI's FIRST unedited code response in submissions/ as a UTF-8 .txt or .py file.
+   Example: P01__GPT__human.txt
+   Example: P01__Qwen__none.py
+5. Double-click RUN_ALL.bat (or from PowerShell: py -3.10 run_tests.py).
+6. Open results/summary.csv and results/test_details.csv in Excel.
+
+Outputs per response: original-behavior tests /4 and new-feature tests /5.
+Use separate fresh sessions and identical maintenance prompts across documentation conditions.
+NEVER put the historical updated functions into submissions/ as model output.
+
+SECURITY: Run AI-generated Python in a disposable, network-disabled VM/container,
+without credentials or personal files. Process timeouts are NOT a sandbox.
+
+Read README.md for all function IDs, documentation conditions, validation notes,
+and research limitations.
